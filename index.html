@@ -1288,7 +1288,7 @@
         function modifyStatInEditor(key, delta) {
             const current = character.stats[key];
             const next = current + delta;
-            if (next < -2 || next > 3) return;
+            if (next < -2 || next > 4) return;
 
             const budget = getStatsBudget();
 
