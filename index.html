@@ -109,14 +109,49 @@
             50% { opacity: 0.95; transform: scale(1.07); }
         }
 
+        /* MOUVEMENTS DE CHUCHOTEMENT INDÉPENDANTS DES APÔTRES */
         .apostle-figure {
-            transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
-            opacity: 0.52;
+            transition: opacity 0.8s ease, filter 0.8s ease;
+            opacity: 0.55;
         }
 
         .apostle-figure.awakened {
-            opacity: 0.95;
+            opacity: 0.96;
             filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.85));
+        }
+
+        .apostle-whisper-inner {
+            animation: apostleWhisper var(--whisper-dur, 7s) ease-in-out infinite;
+            animation-delay: var(--whisper-delay, 0s);
+            transform-origin: 0px -25px;
+        }
+
+        @keyframes apostleWhisper {
+            0%, 100% {
+                transform: translate(0px, 0px) rotate(0deg);
+            }
+            28% {
+                transform: translate(var(--lean-x, 2px), -0.5px) rotate(var(--lean-rot, 2.5deg));
+            }
+            55% {
+                transform: translate(calc(var(--lean-x, 2px) * -0.6), 0.5px) rotate(calc(var(--lean-rot, 2.5deg) * -1.4));
+            }
+            82% {
+                transform: translate(calc(var(--lean-x, 2px) * 0.4), 0px) rotate(calc(var(--lean-rot, 2.5deg) * 0.8));
+            }
+        }
+
+        /* SURSAUT RARE D'UN APÔTRE LORS D'UNE RÉPONSE */
+        .apostle-startle {
+            animation: apostleStartleAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+
+        @keyframes apostleStartleAnim {
+            0% { transform: translateY(0) scale(1); filter: brightness(1); }
+            18% { transform: translateY(-13px) scale(1.12); filter: drop-shadow(0 0 16px rgba(212, 175, 55, 1)) brightness(1.3); }
+            42% { transform: translateY(3px) scale(0.96); }
+            68% { transform: translateY(-4px) scale(1.03); }
+            100% { transform: translateY(0) scale(1); filter: brightness(1); }
         }
 
         /* ANIMATION DE FRACTURE LORS DE L'INCURSION DE CAÏPHE */
@@ -150,14 +185,14 @@
 
         /* APPARITION DOUCE */
         .holy-fade {
-            animation: holyAppear 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: holyAppear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes holyAppear {
             0% {
                 opacity: 0;
-                transform: translateY(12px);
-                filter: blur(3px);
+                transform: translateY(10px);
+                filter: blur(2px);
             }
             100% {
                 opacity: 1;
@@ -182,7 +217,7 @@
 
         /* CHAMP DE SAISIE ÉPURÉ */
         .sacred-input {
-            background: rgba(255, 255, 255, 0.55) !important;
+            background: rgba(255, 255, 255, 0.5) !important;
             border: none !important;
             border-bottom: 1.5px dashed rgba(166, 137, 54, 0.65) !important;
             border-radius: 6px 6px 0 0;
@@ -198,7 +233,7 @@
 
         .sacred-input:focus {
             border-bottom: 2px solid #a68936 !important;
-            background: rgba(255, 255, 255, 0.85) !important;
+            background: rgba(255, 255, 255, 0.82) !important;
         }
 
         .sacred-input::placeholder {
@@ -254,15 +289,15 @@
     <div class="assembly-backdrop no-print" aria-hidden="true">
         <svg viewBox="0 0 1000 360" class="w-full h-full preserve-3d" preserveAspectRatio="xMidYMin slice">
             <defs>
-                <!-- Halo lumineux derrière Hàyòm -->
+                <!-- Halo lumineux diffus derrière Hàyòm (sans cercle filaire) -->
                 <radialGradient id="hayomHaloGrad" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#fffdf5" stop-opacity="0.98"/>
-                    <stop offset="35%" stop-color="#f3dfa2" stop-opacity="0.55"/>
-                    <stop offset="70%" stop-color="#d4af37" stop-opacity="0.16"/>
+                    <stop offset="35%" stop-color="#f3dfa2" stop-opacity="0.52"/>
+                    <stop offset="70%" stop-color="#d4af37" stop-opacity="0.14"/>
                     <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                 </radialGradient>
 
-                <!-- Dégradé silhouette d'Hàyòm (Présence lumineuse & voilée) -->
+                <!-- Dégradé silhouette d'Hàyòm -->
                 <linearGradient id="hayomBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                     <stop offset="0%" stop-color="#4a4031" stop-opacity="0.62"/>
                     <stop offset="55%" stop-color="#7c6d56" stop-opacity="0.34"/>
@@ -302,21 +337,17 @@
                 <polygon points="500,65 880,160 820,100" fill="#f7ebd2"/>
             </g>
 
-            <!-- Halo sacré d'Hàyòm -->
+            <!-- Halo diffus d'Hàyòm (cercle doré supprimé) -->
             <circle cx="500" cy="68" r="115" fill="url(#hayomHaloGrad)" class="hayom-aura"/>
-            <circle cx="500" cy="68" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" stroke-opacity="0.45"/>
 
             <!-- Silhouette centrale d'Hàyòm dirigeant l'assemblée -->
             <g filter="url(#etherealBlur)">
-                <!-- Tête & capuche lumineuse -->
                 <ellipse cx="500" cy="48" rx="13" ry="15" fill="url(#hayomBodyGrad)"/>
-                <!-- Épaules et drapé sacerdotal -->
                 <path d="M 464 128 C 466 84, 480 68, 500 68 C 520 68, 534 84, 536 128 Z" fill="url(#hayomBodyGrad)"/>
-                <!-- Voile intérieur lumineux -->
                 <path d="M 483 125 C 485 90, 492 75, 500 75 C 508 75, 515 90, 517 125 Z" fill="#fffdf7" opacity="0.32"/>
             </g>
 
-            <!-- Arc de cercle céleste soutenant l'assemblée (inspiré du croquis) -->
+            <!-- Arc de cercle céleste soutenant l'assemblée -->
             <path id="sanctuaryArch" d="M 55 310 Q 500 135 945 310" fill="none" stroke="url(#archLineGrad)" stroke-width="1.6"/>
             <path d="M 85 322 Q 500 152 915 322" fill="none" stroke="url(#archLineGrad)" stroke-width="0.7" stroke-dasharray="4 6"/>
 
@@ -466,7 +497,7 @@
         };
 
         /* ==========================================================================
-           HIÉRARCHIE DES CASTES (CONFORME AU CODEX : IGNIS, ALBHÒS, RIZÒS, LÀÒS, ÀLLÒS)
+           HIÉRARCHIE DES CASTES
            ========================================================================== */
         const CASTE_HIERARCHY_INFO = {
             Ignis: {
@@ -515,7 +546,7 @@
         };
 
         /* ==========================================================================
-           LES 13 QUESTIONS DU RITUEL (MISES À JOUR SELON LE CODEX)
+           LES 13 QUESTIONS DU RITUEL
            ========================================================================== */
         const RITUAL_QUESTIONS = [
             {
@@ -644,46 +675,22 @@
            DILEMMES DE LA PERTE POUR CAÏPHE (EN CAS D'ÉGALITÉ À 3 OU PLUS)
            ========================================================================== */
         const SACRIFICE_DILEMMAS = {
-            zohar: {
-                lossText: "Sacrifier tout souvenir de ton passé pour que le temps présent ne s'effondre pas.",
-            },
-            amon: {
-                lossText: "Condamner un être cher à l'errance éternelle dans les failles de l'espace pour sauver les tiens.",
-            },
-            simon: {
-                lossText: "Transférer l'agonie d'un mourant dans la chair d'un innocent pour préserver le souffle sacré.",
-            },
-            ovid: {
-                lossText: "Refuser le repos éternel aux défunts et les condamner à veiller sans fin dans le froid de Dàskà.",
-            },
-            ian: {
-                lossText: "Laisser pétrifier le cœur battant d'un innocent pour sceller la pierre d'un sanctuaire.",
-            },
-            jacob: {
-                lossText: "Livrer ta propre lumière aux ténèbres et accepter d'être haï de tous pour préserver une paix fragile.",
-            },
-            jediah: {
-                lossText: "Condamner un innocent au supplice afin que la loi de Kètrònn demeure inviolée.",
-            },
-            shiloh: {
-                lossText: "Graver dans ta propre chair le stigmate indélébile d'une faute que tu n'as pas commise.",
-            },
-            iosha: {
-                lossText: "Éteindre à jamais la clarté dans les yeux d'un enfant pour guider une foule perdue dans la nuit.",
-            },
-            sinai: {
-                lossText: "Connaître chaque trahison future de tes proches sans jamais avoir le droit de les prévenir.",
-            },
-            eben: {
-                lossText: "Enfermer l'esprit d'un être aimé dans un rêve doux mais factice, le coupant à jamais du réel.",
-            },
-            tovi: {
-                lossText: "Effacer de la mémoire du monde le nom d'un martyr pour que sa mort ne déclenche pas une guerre.",
-            }
+            zohar: { lossText: "Sacrifier tout souvenir de ton passé pour que le temps présent ne s'effondre pas." },
+            amon: { lossText: "Condamner un être cher à l'errance éternelle dans les failles de l'espace pour sauver les tiens." },
+            simon: { lossText: "Transférer l'agonie d'un mourant dans la chair d'un innocent pour préserver le souffle sacré." },
+            ovid: { lossText: "Refuser le repos éternel aux défunts et les condamner à veiller sans fin dans le froid de Dàskà." },
+            ian: { lossText: "Laisser pétrifier le cœur battant d'un innocent pour sceller la pierre d'un sanctuaire." },
+            jacob: { lossText: "Livrer ta propre lumière aux ténèbres et accepter d'être haï de tous pour préserver une paix fragile." },
+            jediah: { lossText: "Condamner un innocent au supplice afin que la loi de Kètrònn demeure inviolée." },
+            shiloh: { lossText: "Graver dans ta propre chair le stigmate indélébile d'une faute que tu n'as pas commise." },
+            iosha: { lossText: "Éteindre à jamais la clarté dans les yeux d'un enfant pour guider une foule perdue dans la nuit." },
+            sinai: { lossText: "Connaître chaque trahison future de tes proches sans jamais avoir le droit de les prévenir." },
+            eben: { lossText: "Enfermer l'esprit d'un être aimé dans un rêve doux mais factice, le coupant à jamais du réel." },
+            tovi: { lossText: "Effacer de la mémoire du monde le nom d'un martyr pour que sa mort ne déclenche pas une guerre." }
         };
 
         /* ==========================================================================
-           GÉNÉRATION DES 12 SILHOUETTES D'APÔTRES SUR L'ARC CÉLESTE
+           GÉNÉRATION DES 12 SILHOUETTES D'APÔTRES AVEC CHUCHOTEMENTS & SURSAUTS
            ========================================================================== */
         const APOSTLE_ORDER = ['zohar', 'amon', 'simon', 'ovid', 'ian', 'jacob', 'jediah', 'shiloh', 'iosha', 'sinai', 'eben', 'tovi'];
 
@@ -695,7 +702,6 @@
             const count = APOSTLE_ORDER.length;
 
             for (let i = 0; i < count; i++) {
-                // Répartition harmonieuse le long de la courbe quadratique M 55 310 Q 500 135 945 310
                 const t = (i + 0.5) / count;
                 const p0 = { x: 55, y: 310 };
                 const p1 = { x: 500, y: 135 };
@@ -704,18 +710,23 @@
                 const x = Math.pow(1 - t, 2) * p0.x + 2 * (1 - t) * t * p1.x + Math.pow(t, 2) * p2.x;
                 const y = Math.pow(1 - t, 2) * p0.y + 2 * (1 - t) * t * p1.y + Math.pow(t, 2) * p2.y;
 
-                // Légère perspective : les apôtres centraux sont un peu plus hauts et majestueux
                 const scale = 0.85 + 0.18 * Math.sin(t * Math.PI);
                 const apKey = APOSTLE_ORDER[i];
 
+                // Paramètres de chuchotement uniques pour chaque Apôtre (direction vers son voisin)
+                const dirToNeighbor = (i % 2 === 0) ? 1 : -1;
+                const leanX = (dirToNeighbor * (1.8 + (i % 3) * 0.6)).toFixed(1);
+                const leanRot = (dirToNeighbor * (2.2 + (i % 4) * 0.7)).toFixed(1);
+                const dur = (5.8 + ((i * 1.7) % 3.6)).toFixed(1);
+                const delay = (-1 * ((i * 1.3) % 5)).toFixed(1);
+
                 svgContent += `
                     <g id="apostle-sil-${apKey}" class="apostle-figure" transform="translate(${x.toFixed(1)}, ${(y - 8).toFixed(1)}) scale(${scale.toFixed(2)})">
-                        <!-- Halo discret de l'Apôtre -->
-                        <circle cx="0" cy="-54" r="18" fill="#fff8e1" opacity="0.25"/>
-                        <!-- Tête voilée -->
-                        <ellipse cx="0" cy="-54" rx="8.5" ry="10" fill="url(#apostleBodyGrad)"/>
-                        <!-- Corps / Robe longue -->
-                        <path d="M -19 2 C -17 -32, -10 -41, 0 -41 C 10 -41, 17 -32, 19 2 Z" fill="url(#apostleBodyGrad)"/>
+                        <g id="apostle-motion-${apKey}" class="apostle-whisper-inner" style="--whisper-dur: ${dur}s; --whisper-delay: ${delay}s; --lean-x: ${leanX}px; --lean-rot: ${leanRot}deg;">
+                            <circle cx="0" cy="-54" r="18" fill="#fff8e1" opacity="0.25"/>
+                            <ellipse cx="0" cy="-54" rx="8.5" ry="10" fill="url(#apostleBodyGrad)"/>
+                            <path d="M -19 2 C -17 -32, -10 -41, 0 -41 C 10 -41, 17 -32, 19 2 Z" fill="url(#apostleBodyGrad)"/>
+                        </g>
                     </g>
                 `;
             }
@@ -733,22 +744,61 @@
             });
         }
 
+        function triggerRareApostleStartle(preferredApostleKey) {
+            // Probabilité rare (~22% de chance) qu'un apôtre sursaute à une réponse
+            if (Math.random() > 0.22) return;
+
+            const targetKey = preferredApostleKey && APOSTLE_ORDER.includes(preferredApostleKey)
+                ? preferredApostleKey
+                : APOSTLE_ORDER[Math.floor(Math.random() * APOSTLE_ORDER.length)];
+
+            const motionEl = document.getElementById(`apostle-motion-${targetKey}`);
+            const outerEl = document.getElementById(`apostle-sil-${targetKey}`);
+
+            if (motionEl) {
+                motionEl.classList.remove('apostle-startle');
+                void motionEl.offsetWidth;
+                motionEl.classList.add('apostle-startle');
+                if (outerEl) outerEl.classList.add('awakened');
+
+                setTimeout(() => {
+                    motionEl.classList.remove('apostle-startle');
+                }, 700);
+            }
+        }
+
         /* ==========================================================================
-           MOTEUR D'ÉCRITURE SACRÉE ALIGNÉ À GAUCHE
+           MOTEUR D'ÉCRITURE SACRÉE AVEC SKIP INSTANTANÉ AU CLIC
            ========================================================================== */
         let currentTypewriterTimeouts = [];
+        let activeSkipHandler = null;
 
         function clearTypewriters() {
             currentTypewriterTimeouts.forEach(t => clearTimeout(t));
             currentTypewriterTimeouts = [];
+            activeSkipHandler = null;
         }
 
         function typeWriterEffect(targetElement, fullText, speed = 22, onComplete = null) {
+            if (!targetElement) return;
             targetElement.textContent = "";
             targetElement.classList.add("sacred-cursor");
             let charIndex = 0;
+            let isFinished = false;
+
+            const finishImmediately = () => {
+                if (isFinished) return;
+                isFinished = true;
+                clearTypewriters();
+                targetElement.textContent = fullText;
+                targetElement.classList.remove("sacred-cursor");
+                if (onComplete) onComplete();
+            };
+
+            activeSkipHandler = finishImmediately;
 
             function nextChar() {
+                if (isFinished) return;
                 if (charIndex < fullText.length) {
                     targetElement.textContent += fullText.charAt(charIndex);
                     charIndex++;
@@ -757,8 +807,7 @@
                     const timeoutId = setTimeout(nextChar, delay);
                     currentTypewriterTimeouts.push(timeoutId);
                 } else {
-                    targetElement.classList.remove("sacred-cursor");
-                    if (onComplete) onComplete();
+                    finishImmediately();
                 }
             }
             nextChar();
@@ -772,8 +821,20 @@
             }
         }
 
+        // Permet de skip l'animation de texte et l'apparition des réponses d'un simple clic n'importe où
+        document.addEventListener('click', (e) => {
+            if (activeSkipHandler) {
+                // On ignore si le clic vise directement un champ de saisie ou un bouton déjà actif
+                if (e.target.closest('input, textarea, select')) return;
+                e.stopPropagation();
+                const fn = activeSkipHandler;
+                activeSkipHandler = null;
+                fn();
+            }
+        }, true);
+
         /* ==========================================================================
-           MOTEUR NARRATIF PAS À PAS
+           MOTEUR NARRATIF PAS À PAS (SANS ENCADRÉ NI TITRE DE LOCUTEUR)
            ========================================================================== */
         const stage = document.getElementById('sacredStage');
 
@@ -782,12 +843,11 @@
             stage.innerHTML = `<div class="holy-fade space-y-8">${html}</div>`;
         }
 
-        // Bloc standardisé pour les paroles d'Hàyòm ou Caïphe : fixé à gauche pour une lecture fluide
-        function voiceBlockHTML(speakerLabel, speechId = "voiceSpeech", extraClasses = "") {
+        // Paroles libres sans encadré ni titre, alignées à gauche
+        function voiceBlockHTML(speechId = "voiceSpeech", extraClasses = "") {
             return `
-                <div class="w-full max-w-2xl mx-auto text-left bg-white/45 backdrop-blur-[2px] px-6 py-5 rounded-2xl border-l-2 border-softGold/70 shadow-sm ${extraClasses}">
-                    <span class="block text-xs font-cinzel tracking-widest uppercase text-softGold mb-2">${speakerLabel}</span>
-                    <p id="${speechId}" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4.5rem]"></p>
+                <div class="w-full max-w-2xl mx-auto text-left px-2 sm:px-4 ${extraClasses}">
+                    <p id="${speechId}" class="text-2xl sm:text-[1.8rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4.5rem] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"></p>
                 </div>
             `;
         }
@@ -807,9 +867,9 @@
                 if (introIdx === 1) highlightApostleSilhouettes(APOSTLE_ORDER);
                 renderScene(`
                     <div class="cursor-pointer py-4 select-none group" onclick="nextIntroDialogue()">
-                        ${voiceBlockHTML("Hàyòm • Le Premier Porte-Lumière")}
-                        <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
-                            Touchez pour écouter Hàyòm <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
+                        ${voiceBlockHTML("voiceSpeech")}
+                        <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
+                            Touchez pour continuer <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                         </p>
                     </div>
                 `);
@@ -832,7 +892,7 @@
         /* 1. Prénom */
         function askFirstName() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-md mx-auto pt-2 text-center">
                     <input type="text" id="answerField" class="sacred-input w-full" placeholder="Ton prénom..." onkeydown="if(event.key === 'Enter') submitFirstName()">
                     <div>
@@ -859,8 +919,8 @@
             character.firstName = val || "Sòren";
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="askLastName()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -876,7 +936,7 @@
         /* 2. Nom */
         function askLastName() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-md mx-auto pt-2 text-center">
                     <input type="text" id="answerField" class="sacred-input w-full" placeholder="Ton nom de famille..." onkeydown="if(event.key === 'Enter') submitLastName()">
                     <div>
@@ -903,8 +963,8 @@
             character.lastName = val || "Kàelen";
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="askGender()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -920,7 +980,7 @@
         /* 3. Genre */
         function askGender() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="genderChoices" class="opacity-0 pointer-events-none flex flex-wrap justify-center gap-4 max-w-xl mx-auto pt-4">
                     <button onclick="submitGender('Masculin')" class="px-6 py-3 rounded-xl border border-sanctuary-300 hover:border-sanctuary-900 bg-white/80 hover:bg-white text-sm font-cinzel uppercase tracking-wider text-sanctuary-900 transition shadow-sm">
                         Masculin
@@ -945,8 +1005,8 @@
             character.gender = genderVal;
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="askAge()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -962,7 +1022,7 @@
         /* 4. Âge */
         function askAge() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
                     <input type="number" id="answerField" min="1" max="150" class="sacred-input w-full" placeholder="20" onkeydown="if(event.key === 'Enter') submitAge()">
                     <div>
@@ -997,8 +1057,8 @@
 
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="askHeight()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -1014,7 +1074,7 @@
         /* 5. Taille */
         function askHeight() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
                     <input type="number" id="answerField" min="50" max="400" class="sacred-input w-full" placeholder="175" onkeydown="if(event.key === 'Enter') submitHeight()">
                     <div>
@@ -1052,8 +1112,8 @@
 
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="askWeight()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -1069,7 +1129,7 @@
         /* 6. Poids (IMC calculé secrètement) */
         function askWeight() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
                     <input type="number" id="answerField" min="20" max="400" class="sacred-input w-full" placeholder="70" onkeydown="if(event.key === 'Enter') submitWeight()">
                     <div>
@@ -1115,8 +1175,8 @@
 
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="showStatsIntroduction()">
-                    ${voiceBlockHTML("Hàyòm")}
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    ${voiceBlockHTML("voiceSpeech")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Entendre l'appel des aptitudes <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -1184,12 +1244,11 @@
         function showStatsIntroduction() {
             renderScene(`
                 <div class="cursor-pointer py-4 select-none group" onclick="showStatsEditor()">
-                    <div class="w-full max-w-2xl mx-auto text-left bg-white/45 backdrop-blur-[2px] px-6 py-5 rounded-2xl border-l-2 border-softGold/70 shadow-sm space-y-4">
-                        <span class="block text-xs font-cinzel tracking-widest uppercase text-softGold">Hàyòm</span>
-                        <p id="voiceSpeech" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
+                    <div class="w-full max-w-2xl mx-auto text-left px-2 sm:px-4 space-y-4">
+                        <p id="voiceSpeech" class="text-2xl sm:text-[1.8rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"></p>
                         <p id="voiceSub" class="text-lg sm:text-xl font-garamond italic text-sanctuary-700 leading-relaxed opacity-0 transition"></p>
                     </div>
-                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-10 text-center opacity-0 pointer-events-none transition">
                         Ajuster les caractéristiques <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
@@ -1246,7 +1305,7 @@
 
         function showStatsEditor() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="statsEditorContainer" class="space-y-6 pt-2 opacity-0 pointer-events-none transition"></div>
             `);
             typeWriterEffect(
@@ -1326,10 +1385,10 @@
             container.innerHTML = statsHtml;
         }
 
-        /* 8. Éveil obligatoire du Don (Plus d'option sans don sur Aloës) */
+        /* 8. Éveil obligatoire du Don */
         function chooseWithGift() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="giftPathsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto pt-4 text-left opacity-0 pointer-events-none transition">
                     <div onclick="startManualGiftCreation()" class="cursor-pointer p-6 rounded-2xl border border-sanctuary-300 bg-white/85 hover:bg-white hover:border-sanctuary-900 transition shadow-sm">
                         <span class="block text-sm font-cinzel font-bold text-sanctuary-900 uppercase mb-2">
@@ -1361,7 +1420,7 @@
         /* 9. Création manuelle du don */
         function startManualGiftCreation() {
             renderScene(`
-                ${voiceBlockHTML("Hàyòm")}
+                ${voiceBlockHTML("voiceSpeech")}
                 <div id="manualGiftForm" class="space-y-6 max-w-xl mx-auto pt-2 text-left bg-white/75 p-6 rounded-2xl border border-sanctuary-300 opacity-0 pointer-events-none transition shadow-sm">
                     <div>
                         <label class="block text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-2">Caste d'Aloës reconnue à l'Éveil</label>
@@ -1480,7 +1539,6 @@
             const q = RITUAL_QUESTIONS[ritualStepIndex];
             const shuffledAnswers = shuffleArray(q.answers);
 
-            // Illumine subtilement les apôtres en tête jusqu'ici
             const sortedLeaders = Object.entries(apostleAffinityScores)
                 .filter(([, sc]) => sc > 0)
                 .sort((a, b) => b[1] - a[1])
@@ -1496,7 +1554,10 @@
             `).join('');
 
             renderScene(`
-                ${voiceBlockHTML(`Hàyòm • Épreuve ${ritualStepIndex + 1} sur 13`)}
+                <div class="max-w-2xl mx-auto text-left px-2 sm:px-4">
+                    <span class="text-xs font-cinzel text-softGold uppercase tracking-widest block mb-2">Épreuve ${ritualStepIndex + 1} sur 13</span>
+                    <p id="voiceSpeech" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"></p>
+                </div>
                 <div id="answersContainer" class="space-y-3 max-w-2xl mx-auto pt-2 opacity-0 pointer-events-none transition">
                     ${answersHtml}
                 </div>
@@ -1513,6 +1574,9 @@
             if (apostleAffinityScores[apostleKey] !== undefined) {
                 apostleAffinityScores[apostleKey] += 1;
             }
+
+            // Déclenche un sursaut rare chez un Apôtre lors de certaines réponses
+            triggerRareApostleStartle(apostleKey);
 
             ritualStepIndex++;
             if (ritualStepIndex < RITUAL_QUESTIONS.length) {
@@ -1568,9 +1632,9 @@
             }).join('');
 
             renderScene(`
-                ${voiceBlockHTML("Une voix fissurée s'élève dans le silence", "caipheLossSpeech", "border-apotheosisPurple bg-white/70")}
+                ${voiceBlockHTML("caipheLossSpeech")}
                 <div id="lossContainer" class="space-y-3 max-w-2xl mx-auto pt-2 opacity-0 pointer-events-none transition">
-                    <p id="caipheLossContext" class="text-base sm:text-lg font-garamond italic text-sanctuary-800 max-w-2xl mx-auto text-left pb-2"></p>
+                    <p id="caipheLossContext" class="text-base sm:text-lg font-garamond italic text-sanctuary-800 max-w-2xl mx-auto text-left px-2 sm:px-4 pb-2"></p>
                     ${optionsHtml}
                 </div>
             `);
@@ -1626,10 +1690,9 @@
             character.giftDesc = `Pouvoir né d'une fracture entre ${ap1.apostle.split(' — ')[0]} et ${ap2.apostle.split(' — ')[0]}. Tu canalises la jonction instable de ces deux fondements. En revanche, l'Église de l'Apothéose traque sans relâche les Àllòs porteurs d'une double étincelle, car chaque cote brisée rappelle la malédiction de Caïphe.`;
 
             renderScene(`
-                <div class="w-full max-w-2xl mx-auto text-left bg-white/75 backdrop-blur-sm px-6 py-6 rounded-2xl border-l-4 border-apotheosisPurple shadow-md space-y-4">
-                    <span class="block text-xs font-cinzel tracking-widest uppercase text-apotheosisPurple font-bold">Caïphe • L'Être Disloqué s'immisce dans le Sanctuaire</span>
-                    <p id="caipheSpeech" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <div id="caipheDialogue" class="space-y-4 text-lg font-garamond italic text-sanctuary-800 leading-relaxed opacity-0 pointer-events-none transition">
+                <div class="w-full max-w-2xl mx-auto text-left px-2 sm:px-4 space-y-4">
+                    <p id="caipheSpeech" class="text-2xl sm:text-[1.8rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
+                    <div id="caipheDialogue" class="space-y-4 text-lg sm:text-xl font-garamond italic text-sanctuary-800 leading-relaxed opacity-0 pointer-events-none transition">
                         <p id="caipheP1"></p>
                         <p id="caipheP2"></p>
                         <p id="caipheP3" class="text-sanctuary-950 font-semibold not-italic pt-1"></p>
@@ -1688,7 +1751,7 @@
 
             renderScene(`
                 <div class="no-print">
-                    ${voiceBlockHTML(isCaiphe ? "Caïphe" : "Hàyòm")}
+                    ${voiceBlockHTML("voiceSpeech")}
                 </div>
 
                 <!-- FICHE DE NAISSANCE -->
@@ -1802,7 +1865,7 @@
         };
 
         /* ==========================================================================
-           MOTEUR DE BRUME CÉLESTE & VAPEURS ONIRIQUES (PARADIS RELIGIEUX LUMINEUX)
+           MOTEUR DE BRUME CÉLESTE & VAPEURS ONIRIQUES
            ========================================================================== */
         function initMistCanvas() {
             const canvas = document.getElementById('mistCanvas');
@@ -1833,7 +1896,6 @@
                 });
             }
 
-            // Fines particules de lumière ascendante
             const motes = [];
             for (let i = 0; i < 28; i++) {
                 motes.push({
@@ -1886,7 +1948,6 @@
                     ctx.fill();
                 }
 
-                // Particules d'encens / poussière dorée onirique
                 for (let m of motes) {
                     m.y += m.vy;
                     m.x += m.vx;
