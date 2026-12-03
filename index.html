@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terre d'Aloës - L'Éveil devant Hàyòm</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Terre d'Aloës — L'Éveil devant Hàyòm</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,19 +11,20 @@
                 extend: {
                     colors: {
                         sanctuary: {
-                            50: '#fbfbfb',
-                            100: '#f5f5f7',
-                            200: '#ececed',
-                            300: '#dadadb',
-                            400: '#b8b8ba',
-                            500: '#8e8e93',
-                            700: '#3a3a3c',
-                            800: '#242426',
-                            900: '#161617',
-                            950: '#0c0c0d'
+                            50: '#fcfbf9',
+                            100: '#f7f5f0',
+                            200: '#ebe6dc',
+                            300: '#d8d0c1',
+                            400: '#b5aa96',
+                            500: '#8a806e',
+                            700: '#423c33',
+                            800: '#292520',
+                            900: '#171512',
+                            950: '#0d0c0a'
                         },
-                        sacredGold: '#d6c59b',
-                        softGold: '#b8a67c'
+                        sacredGold: '#d4af37',
+                        softGold: '#a68936',
+                        apotheosisPurple: '#5b3a70'
                     },
                     fontFamily: {
                         cinzel: ['Cinzel', 'serif'],
@@ -34,23 +34,22 @@
             }
         }
     </script>
-    <!-- Google Fonts for ethereal, sacred typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         body {
-            background-color: #0d0e12;
-            color: #1f1f23;
+            background-color: #f6f3ec;
+            color: #1c1915;
             font-family: 'EB Garamond', Georgia, serif;
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* BRUME MOUVANTE SACRÉE (CANVAS VOLUMÉTRIQUE VISIBLE ET ACTIF) */
+        /* CANVAS DE BRUME CELESTE & VAPEURS ONIRIQUES */
         #mistCanvas {
             position: fixed;
             top: 0;
@@ -62,74 +61,152 @@
             display: block;
         }
 
-        /* Voile de lisibilité central doux */
-        .ambient-veil {
+        /* HALO PARADISIAQUE LUMINEUX */
+        .heavenly-radiance {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(247, 247, 249, 0.88) 0%, rgba(244, 244, 248, 0.75) 60%, rgba(230, 230, 238, 0.55) 100%);
+            background:
+                radial-gradient(ellipse 75% 55% at 50% 8%, rgba(255, 250, 232, 0.92) 0%, rgba(248, 241, 222, 0.55) 45%, rgba(235, 227, 212, 0.15) 100%),
+                linear-gradient(180deg, rgba(255, 253, 247, 0.72) 0%, rgba(247, 243, 234, 0.45) 55%, rgba(236, 230, 218, 0.78) 100%);
             z-index: 1;
             pointer-events: none;
+            transition: background 1.4s ease;
         }
 
-        /* Fondu doux et sacré pour chaque apparition */
+        body.caiphe-mode .heavenly-radiance {
+            background:
+                radial-gradient(ellipse 75% 55% at 50% 8%, rgba(226, 214, 232, 0.85) 0%, rgba(195, 180, 204, 0.55) 48%, rgba(145, 132, 156, 0.35) 100%);
+        }
+
+        /* DÉCOR ARCHITECTURAL : L'ASSEMBLÉE D'HÀYÒM ET DES DOUZE APÔTRES */
+        .assembly-backdrop {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1280px;
+            height: 46vh;
+            min-height: 310px;
+            z-index: 2;
+            pointer-events: none;
+            overflow: visible;
+            opacity: 0.92;
+            transition: filter 1.2s ease, transform 1.2s ease;
+        }
+
+        body.caiphe-mode .assembly-backdrop {
+            filter: contrast(1.18) hue-rotate(-25deg);
+        }
+
+        .hayom-aura {
+            animation: pulseDivine 6s ease-in-out infinite;
+            transform-origin: 500px 68px;
+        }
+
+        @keyframes pulseDivine {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 0.95; transform: scale(1.07); }
+        }
+
+        .apostle-figure {
+            transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+            opacity: 0.52;
+        }
+
+        .apostle-figure.awakened {
+            opacity: 0.95;
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.85));
+        }
+
+        /* ANIMATION DE FRACTURE LORS DE L'INCURSION DE CAÏPHE */
+        @keyframes realityFracture {
+            0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+            15% { transform: translate(-8px, 3px) scale(1.01); filter: brightness(1.4) contrast(1.4); }
+            30% { transform: translate(7px, -4px) scale(0.99); filter: invert(0.08); }
+            45% { transform: translate(-5px, -2px); }
+            60% { transform: translate(4px, 3px); }
+            75% { transform: translate(-2px, 1px); }
+            100% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+        }
+
+        .fracture-shake {
+            animation: realityFracture 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        #caipheRiftOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(91, 58, 112, 0.35), rgba(15, 10, 20, 0.72));
+            transition: opacity 0.6s ease;
+        }
+
+        #caipheRiftOverlay.active {
+            opacity: 1;
+        }
+
+        /* APPARITION DOUCE */
         .holy-fade {
-            animation: holyAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: holyAppear 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes holyAppear {
             0% {
                 opacity: 0;
-                transform: translateY(14px) scale(0.985);
-                filter: blur(4px);
+                transform: translateY(12px);
+                filter: blur(3px);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
                 filter: blur(0);
             }
         }
 
-        /* Curseur discret d'écriture sacrée */
+        /* CURSEUR D'ÉCRITURE SACRÉE */
         .sacred-cursor::after {
             content: '❘';
             display: inline-block;
-            margin-left: 2px;
-            color: #b8a67c;
-            animation: sacredBlink 0.9s infinite;
+            margin-left: 3px;
+            color: #a68936;
+            animation: sacredBlink 0.85s infinite;
         }
 
         @keyframes sacredBlink {
             0%, 100% { opacity: 0; }
-            50% { opacity: 0.85; }
+            50% { opacity: 0.9; }
         }
 
-        /* Champ de saisie invisible et élégant sans cadre */
+        /* CHAMP DE SAISIE ÉPURÉ */
         .sacred-input {
-            background: transparent !important;
+            background: rgba(255, 255, 255, 0.55) !important;
             border: none !important;
-            border-bottom: 1px dashed rgba(184, 166, 124, 0.45) !important;
+            border-bottom: 1.5px dashed rgba(166, 137, 54, 0.65) !important;
+            border-radius: 6px 6px 0 0;
             outline: none !important;
             box-shadow: none !important;
             text-align: center;
             font-family: 'EB Garamond', Georgia, serif;
-            font-size: 1.5rem;
-            color: #161617;
-            padding: 4px 12px;
+            font-size: 1.75rem;
+            color: #171512;
+            padding: 8px 16px;
             transition: all 0.3s ease;
         }
 
         .sacred-input:focus {
-            border-bottom: 1px solid #b8a67c !important;
-            background: rgba(255, 255, 255, 0.35) !important;
+            border-bottom: 2px solid #a68936 !important;
+            background: rgba(255, 255, 255, 0.85) !important;
         }
 
         .sacred-input::placeholder {
-            color: rgba(142, 142, 147, 0.45);
+            color: rgba(138, 128, 110, 0.55);
             font-style: italic;
-            font-size: 1.25rem;
+            font-size: 1.45rem;
         }
 
-        /* Suppression des flèches sur les champs numériques */
         input[type=number]::-webkit-inner-spin-button, 
         input[type=number]::-webkit-outer-spin-button { 
             -webkit-appearance: none; 
@@ -139,7 +216,6 @@
             -moz-appearance: textfield;
         }
 
-        /* Styles d'impression pour la fiche finale */
         @media print {
             body {
                 background: #ffffff !important;
@@ -147,31 +223,114 @@
                 padding: 0 !important;
             }
             #mistCanvas,
-            .ambient-veil,
+            .heavenly-radiance,
+            .assembly-backdrop,
+            #caipheRiftOverlay,
             .no-print {
                 display: none !important;
+            }
+            main {
+                padding-top: 0 !important;
+                min-height: auto !important;
             }
             .print-clean {
                 box-shadow: none !important;
                 border: 1px solid #222 !important;
                 padding: 24px !important;
                 max-width: 100% !important;
+                background: #fff !important;
             }
         }
     </style>
 </head>
-<body class="flex flex-col justify-center items-center p-4 sm:p-8 antialiased selection:bg-sacredGold selection:text-sanctuary-950">
+<body class="flex flex-col justify-start items-center p-4 sm:p-8 antialiased selection:bg-sacredGold selection:text-sanctuary-950">
 
-    <!-- CANVAS DE BRUME ATMOSPHÉRIQUE DYNAMIQUE -->
+    <!-- BRUME CELESTE MOUVANTE -->
     <canvas id="mistCanvas" class="no-print"></canvas>
-    <div class="ambient-veil no-print" aria-hidden="true"></div>
+    <div class="heavenly-radiance no-print" aria-hidden="true"></div>
+    <div id="caipheRiftOverlay" class="no-print" aria-hidden="true"></div>
+
+    <!-- FRESQUE DE L'ASSEMBLÉE : HÀYÒM AU SOMMET ET LES DOUZE APÔTRES EN ARC DE CERCLE -->
+    <div class="assembly-backdrop no-print" aria-hidden="true">
+        <svg viewBox="0 0 1000 360" class="w-full h-full preserve-3d" preserveAspectRatio="xMidYMin slice">
+            <defs>
+                <!-- Halo lumineux derrière Hàyòm -->
+                <radialGradient id="hayomHaloGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fffdf5" stop-opacity="0.98"/>
+                    <stop offset="35%" stop-color="#f3dfa2" stop-opacity="0.55"/>
+                    <stop offset="70%" stop-color="#d4af37" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+
+                <!-- Dégradé silhouette d'Hàyòm (Présence lumineuse & voilée) -->
+                <linearGradient id="hayomBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#4a4031" stop-opacity="0.62"/>
+                    <stop offset="55%" stop-color="#7c6d56" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#f6f3ec" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- Dégradé silhouettes des Apôtres -->
+                <linearGradient id="apostleBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#3c352b" stop-opacity="0.52"/>
+                    <stop offset="65%" stop-color="#6b604f" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#f6f3ec" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- Dégradé de l'arc céleste -->
+                <linearGradient id="archLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#b5aa96" stop-opacity="0"/>
+                    <stop offset="20%" stop-color="#a68936" stop-opacity="0.35"/>
+                    <stop offset="50%" stop-color="#d4af37" stop-opacity="0.65"/>
+                    <stop offset="80%" stop-color="#a68936" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#b5aa96" stop-opacity="0"/>
+                </linearGradient>
+
+                <filter id="etherealBlur" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.2" />
+                </filter>
+                <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="6" />
+                </filter>
+            </defs>
+
+            <!-- Rayons solaires diffus derrière Hàyòm -->
+            <g opacity="0.45" filter="url(#softGlow)">
+                <polygon points="500,65 260,0 340,0" fill="#fff8e1"/>
+                <polygon points="500,65 430,0 570,0" fill="#fff8e1"/>
+                <polygon points="500,65 660,0 740,0" fill="#fff8e1"/>
+                <polygon points="500,65 120,160 180,100" fill="#f7ebd2"/>
+                <polygon points="500,65 880,160 820,100" fill="#f7ebd2"/>
+            </g>
+
+            <!-- Halo sacré d'Hàyòm -->
+            <circle cx="500" cy="68" r="115" fill="url(#hayomHaloGrad)" class="hayom-aura"/>
+            <circle cx="500" cy="68" r="42" fill="none" stroke="#d4af37" stroke-width="0.8" stroke-opacity="0.45"/>
+
+            <!-- Silhouette centrale d'Hàyòm dirigeant l'assemblée -->
+            <g filter="url(#etherealBlur)">
+                <!-- Tête & capuche lumineuse -->
+                <ellipse cx="500" cy="48" rx="13" ry="15" fill="url(#hayomBodyGrad)"/>
+                <!-- Épaules et drapé sacerdotal -->
+                <path d="M 464 128 C 466 84, 480 68, 500 68 C 520 68, 534 84, 536 128 Z" fill="url(#hayomBodyGrad)"/>
+                <!-- Voile intérieur lumineux -->
+                <path d="M 483 125 C 485 90, 492 75, 500 75 C 508 75, 515 90, 517 125 Z" fill="#fffdf7" opacity="0.32"/>
+            </g>
+
+            <!-- Arc de cercle céleste soutenant l'assemblée (inspiré du croquis) -->
+            <path id="sanctuaryArch" d="M 55 310 Q 500 135 945 310" fill="none" stroke="url(#archLineGrad)" stroke-width="1.6"/>
+            <path d="M 85 322 Q 500 152 915 322" fill="none" stroke="url(#archLineGrad)" stroke-width="0.7" stroke-dasharray="4 6"/>
+
+            <!-- Groupe des 12 Apôtres disposés en arc de cercle -->
+            <g id="apostlesArcGroup" filter="url(#etherealBlur)"></g>
+        </svg>
+    </div>
 
     <!-- CONTENEUR DU RITUEL SACRÉ -->
-    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col justify-center min-h-[82vh] text-center px-4">
+    <main class="relative z-10 w-full max-w-3xl mx-auto flex flex-col justify-center min-h-[88vh] pt-48 sm:pt-56 pb-12 px-4 sm:px-6">
 
         <!-- SCÈNE SACRÉE DYNAMIQUE -->
         <div id="sacredStage" class="w-full">
-            <!-- Injecté dynamiquement par le script -->
+            <!-- Injecté dynamiquement -->
         </div>
 
     </main>
@@ -187,7 +346,7 @@
             age: 20,
             height: 175,
             weight: 70,
-            bmi: 22.9, // Calculé et utilisé pour suggérer les stats sans affichage
+            bmi: 22.9,
             bmiCategory: "Normale",
             stats: {
                 force: 0,
@@ -196,285 +355,284 @@
                 perception: 0,
                 charisme: 0
             },
-            hasGift: false,
-            caste: "Laòs",
-            lineage: "Gens de la terre et des ateliers",
-            giftName: "Sans Don Terrestre",
-            giftDesc: "Marche sans la morsure du don ni la charge d'un fragment de Caïphe. Vit du labeur de ses mains.",
-            affinity: "Humilité humaine",
+            caste: "Làòs",
+            lineage: "Lignée humble d'Aloës",
+            giftName: "",
+            giftDesc: "",
+            affinity: "",
             isDislocated: false
         };
 
         /* ==========================================================================
-           LES 12 APÔTRES CANONIQUES & LEURS DONS DÉRIVÉS
+           LES 12 APÔTRES CANONIQUES SELON LE CODEX DE RÉFÉRENCE
            ========================================================================== */
         const APOSTLE_GIFTS = {
             zohar: {
-                apostle: "Zohar - Le Gardien des Cycles",
+                apostle: "Zòhar — Le Gardien",
                 foundation: "Temps",
                 caste: "Ignis",
                 lineage: "Lignée Chronique des Marches Hautes",
                 giftName: "Stase de la Seconde Suspendue",
-                giftDesc: "Permet de figer brièvement les projectiles ou de ralentir le réflexe d'un adversaire pendant un battement de cœur."
+                giftDesc: "Permet de figer brièvement un projectile en plein vol ou de ralentir le réflexe d'un adversaire le temps d'un battement de cœur."
             },
             amon: {
-                apostle: "Amon - Le Marcheur des Lointains",
+                apostle: "Àmon — Le Marcheur",
                 foundation: "Espace",
-                caste: "Albhos",
+                caste: "Albhòs",
                 lineage: "Franchisseurs de l'Horizon",
-                giftName: "Saut des Lisières Invisibles",
+                giftName: "Fente des Lisières Invisibles",
                 giftDesc: "Permet de plier l'espace sur une dizaine de pas pour se repositionner instantanément derrière un obstacle ou franchir un gouffre."
             },
             simon: {
-                apostle: "Simon - Le Cœur Vivant",
+                apostle: "Simon — Le Cœur Vivant",
                 foundation: "Vie",
                 caste: "Rizòs",
                 lineage: "Gardiens de la Sève et des Vivants",
                 giftName: "Baume du Souffle Partagé",
-                giftDesc: "Referme les plaies hémorragiques et stoppe le venin par simple imposition des deux mains sur le corps blessé."
+                giftDesc: "Referme les plaies hémorragiques et apaise la fièvre ou le venin par imposition des deux mains sur la chair meurtrie."
             },
             ovid: {
-                apostle: "Ovid - Le Silencieux",
+                apostle: "Òvid — Le Silencieux",
                 foundation: "Mort",
-                caste: "Allòs",
+                caste: "Àllòs",
                 lineage: "Marcheurs du Voile Crépusculaire",
                 giftName: "Murmure des Dépouilles",
-                giftDesc: "Permet d'entendre les dernières pensées d'un être décédé ou d'interroger les os récents pour connaître la nature exacte du trépas."
+                giftDesc: "Permet d'entendre les dernières pensées d'un défunt récent ou de flétrir la matière organique par contact prolongé."
             },
             ian: {
-                apostle: "Iàn - Le Sculpteur du Réel",
+                apostle: "Iàn — Le Sculpteur",
                 foundation: "Matière",
                 caste: "Rizòs",
                 lineage: "Maçons de la Pierre Sacrée",
-                giftName: "Pétrification Spontanée de la Glaise",
-                giftDesc: "Rend la terre, le bois ou le mortier dur comme le fer sous le toucher, ou ramollit la roche pour y tailler une prise solide."
+                giftName: "Trempe Spontanée de la Glaise",
+                giftDesc: "Durcit la terre, le bois ou le mortier comme du fer sous le toucher, ou ramollit la pierre pour y façonner une prise ou une ouverture."
             },
             jacob: {
-                apostle: "Jàcòb - Le Miroir Brisé",
-                foundation: "Dualité (Ombre & Lumière)",
-                caste: "Allòs",
+                apostle: "Jàcòb — L'Ombre",
+                foundation: "Ombre",
+                caste: "Àllòs",
                 lineage: "Ombres Jumelles d'Aloës",
-                giftName: "Inversion du Reflet Obscur",
-                giftDesc: "Permet de dissimuler sa silhouette dans l'ombre d'une autre personne ou d'aveugler un adversaire en déviant la clarté ambiante."
+                giftName: "Manteau de Pénombre Rampante",
+                giftDesc: "Permet de fondre sa silhouette dans une ombre portée ou d'étirer les ténèbres d'une pièce pour masquer sa progression."
             },
             jediah: {
-                apostle: "Jediàh - Le Pilier",
-                foundation: "Ordre & Voix Divine",
+                apostle: "Jediàh — Le Juge",
+                foundation: "Gravité & Voix Divine",
                 caste: "Ignis",
-                lineage: "Bannières de la Basilique de Kètrònn",
-                giftName: "Ordonnance du Silence Absolu",
-                giftDesc: "Impose l'immobilité et la soumission psychologique immédiate à une foule agitée ou à un adversaire par un ordre clair et souverain."
+                lineage: "Hauts Dignitaires de Kètrònn",
+                giftName: "Pesanteur du Verdict",
+                giftDesc: "Alourdit brutalement une cible ou un objet sous le poids d'une gravité écrasante, clouant l'adversaire au sol un court instant."
             },
             shiloh: {
-                apostle: "Shilòh - Le Marqueur",
+                apostle: "Shilòh — Le Marqueur",
                 foundation: "Symbole",
-                caste: "Albhos",
-                lineage: "Graveurs de Sceaux d'Aloës",
-                giftName: "Glyphe de Protection Invisible",
-                giftDesc: "Trace dans l'air ou sur un seuil un signe rituel lumineux capable de repousser les intrus ou d'interdire un passage."
+                caste: "Albhòs",
+                lineage: "Graveurs de Glyphes d'Aloës",
+                giftName: "Glyphe d'Interdit",
+                giftDesc: "Trace dans l'air ou sur un seuil un symbole rituel lumineux qui repousse les intrus ou déclenche une décharge à son franchissement."
             },
-            ioseph: {
-                apostle: "Iòseph - La Voix du Décret",
-                foundation: "Souffle / Verbe",
+            iosha: {
+                apostle: "Iòshà — La Lumière",
+                foundation: "Lumière",
                 caste: "Ignis",
-                lineage: "Orateurs des Sceaux Royaux",
-                giftName: "Verbe de Rupture",
-                giftDesc: "Un mot prononcé à pleine voix peut briser un verrou, fendre une porte de chêne massif ou désarçonner un cavalier à l'assaut."
+                lineage: "Porteurs de l'Aurore de Lòshà",
+                giftName: "Éclat Aveuglant de l'Aube",
+                giftDesc: "Concentre la clarté ambiante en un flash incandescent capable d'éblouir plusieurs ennemis ou de dissiper les ténèbres épaisses."
             },
             sinai: {
-                apostle: "Sinàï - L'Éclaireur de l'Esprit",
-                foundation: "Invocation / Matérialisation",
-                caste: "Albhos",
-                lineage: "Tisseurs d'Illusions Tangibles",
-                giftName: "Projection de la Pensée Formée",
-                giftDesc: "Crée un leurre visuel et sonore tangible capable de détourner l'attention d'une patrouille ou de simuler une arme d'effroi."
+                apostle: "Sinàï — L'Omniscient",
+                foundation: "Connaissance",
+                caste: "Albhòs",
+                lineage: "Veilleurs des Pensées Voilées",
+                giftName: "Écho de l'Intention",
+                giftDesc: "Perçoit les émotions dominantes ou l'intention immédiate d'un interlocuteur au travers d'un léger murmure mental."
             },
             eben: {
-                apostle: "Eben - Le Tisseur",
-                foundation: "Destin",
-                caste: "Albhos",
-                lineage: "Observateurs des Lignes Célestes",
-                giftName: "Faveur du Présage Favorable",
-                giftDesc: "Pressent le danger imminent une fraction de seconde avant son impact, facilitant l'esquive d'une attaque sournoise ou d'un piège."
+                apostle: "Eben — Le Tisseur",
+                foundation: "Rêve & Cauchemar",
+                caste: "Làòs",
+                lineage: "Somnambules des Songes Éveillés",
+                giftName: "Brume d'Assoupissement",
+                giftDesc: "Projette une vapeur onirique qui alourdit les paupières d'une cible fatiguée ou trouble ses sens d'une hallucination fugace."
             },
             tovi: {
-                apostle: "Tòvi - Le Ravin Silencieux",
-                foundation: "Vide & Oubli",
-                caste: "Allòs",
+                apostle: "Tòvi — L'Effaceur",
+                foundation: "Vide",
+                caste: "Àllòs",
                 lineage: "Oubliés du Sceau Perdu",
                 giftName: "Dissolution de l'Empreinte",
-                giftDesc: "Efface instantanément ses traces de pas, son odeur et le souvenir immédiat qu'un témoin vient d'avoir de son passage."
+                giftDesc: "Efface instantanément ses traces de pas, son odeur et le souvenir fugace qu'un passant vient d'avoir de sa présence."
             }
         };
 
         /* ==========================================================================
-           HIÉRARCHIE DES CASTES POUR LA FICHE FINALE
+           HIÉRARCHIE DES CASTES (CONFORME AU CODEX : IGNIS, ALBHÒS, RIZÒS, LÀÒS, ÀLLÒS)
            ========================================================================== */
         const CASTE_HIERARCHY_INFO = {
             Ignis: {
                 title: "Caste Ignis (Sommet Social)",
-                rank: "Rang 1 / 5 • Haute Noblesse",
-                desc: "Sommet social absolu d'Aloës. Prétendus descendants des Apôtres, ils concentrent la haute noblesse, les maîtres de guerre et dignitaires de Kètrònn."
+                rank: "Rang 1 / 5 • Haute Noblesse de Kètrònn",
+                desc: "Élite détentrice des Dons les plus puissants et directement rattachés aux douze lignées piliers. Hauts nobles, maîtres de guerre et dignitaires."
             },
-            Albhos: {
-                title: "Caste Albhos (Noblesse Urbaine)",
-                rank: "Rang 2 / 5 • Bourgeoisie & Cités",
-                desc: "Petite noblesse et bourgeois des douze grandes villes. Leurs dons sont précis et utiles pour le commerce, la justice ou les arts."
+            Albhòs: {
+                title: "Caste Albhòs (Noblesse Urbaine)",
+                rank: "Rang 2 / 5 • Bourgeoisie & Aristocrates",
+                desc: "Petits nobles et bourgeois des douze grandes cités. Leurs pouvoirs sont précis mais leur réserve d'énergie demeure limitée."
             },
             Rizòs: {
                 title: "Caste Rizòs (Le Peuple Artisanal)",
-                rank: "Rang 3 / 5 • Artisans & Ruraux",
-                desc: "Artisans, bâtisseurs et paysans des bourgs. Ils possèdent des pouvoirs humbles et concrets. Ils forment la base économique d'Aloës."
+                rank: "Rang 3 / 5 • Artisans & Bâtisseurs",
+                desc: "Artisans, maçons et ruraux possédant des facultés humbles, utiles et concrètes au quotidien."
             },
-            Laòs: {
-                title: "Caste Laòs (Plein Peuple sans Don)",
-                rank: "Rang 4 / 5 • Masse Profane",
-                desc: "Humains sans don magique à leur Éveil. Main-d'œuvre laborieuse des champs et des fabriques sous la tutelle religieuse."
+            Làòs: {
+                title: "Caste Làòs (Bas de l'Échelle Sociale)",
+                rank: "Rang 4 / 5 • Dons Faibles ou Spécifiques",
+                desc: "Humains bel et bien pourvus d'un Don, mais relégués au bas de l'échelle sociale en raison de facultés jugées trop faibles ou trop singulières."
             },
-            Allòs: {
-                title: "Caste Allòs (Les Hors-Caste & Àver)",
-                rank: "Rang 5 / 5 • Parias & Condamnés",
-                desc: "Hors-caste comprenant en premier lieu les Àver, porteurs de dons impurs ou considérés comme des malédictions, ainsi que les bannis et criminels."
+            Àllòs: {
+                title: "Caste Àllòs (Parias & Malédictions)",
+                rank: "Rang 5 / 5 • Hors-Caste & Anomalies",
+                desc: "Parias absolus victimes de malédictions, de dons jugés impurs ou d'anomalies rejetées par le dogme de l'Apothéose."
             }
         };
 
         /* ==========================================================================
-           LEXIQUE SÉMANTIQUE (DON MANUEL)
+           LEXIQUE SÉMANTIQUE POUR LA CRÉATION LIBRE DE DON
            ========================================================================== */
         const APOSTLE_KEYWORDS = {
             zohar: ["temps", "chronos", "arret", "arrêt", "vitesse", "passe", "passé", "futur", "sablier", "seconde", "figer", "accelerer", "accélérer", "cycle", "ralentir", "stase", "heure"],
             amon: ["espace", "teleportation", "téléportation", "distance", "faille", "portail", "saut", "dimension", "pas", "lointain", "franchir", "traverser"],
             simon: ["vie", "soin", "guerir", "guérir", "sang", "corps", "regeneration", "régénération", "souffle", "cicatrisation", "coeur", "cœur", "blessure", "chair", "apaiser", "baume"],
-            ovid: ["mort", "silence", "cadavre", "os", "fin", "trepas", "trépas", "fletrir", "flétrir", "squelette", "tombe", "defunt", "défunt", "deuil"],
-            ian: ["matiere", "matière", "pierre", "metal", "métal", "sculpter", "terre", "solidifier", "roche", "fer", "forger", "acier", "minerai", "glaise"],
-            jacob: ["dualite", "dualité", "reflet", "miroir", "ombre", "lumiere", "lumière", "contraste", "jumeau", "double", "tenebres", "ténèbres", "penombre"],
-            jediah: ["ordre", "loi", "commandement", "pilier", "equilibre", "justice", "harmonie", "verite", "vérité", "regle", "règle", "obeir", "autorite", "autorité", "decret"],
+            ovid: ["mort", "silence", "cadavre", "os", "fin", "trepas", "trépas", "fletrir", "flétrir", "squelette", "tombe", "defunt", "défunt", "deuil", "pourrir"],
+            ian: ["matiere", "matière", "pierre", "metal", "métal", "sculpter", "terre", "solidifier", "roche", "fer", "forger", "acier", "minerai", "glaise", "argile"],
+            jacob: ["ombre", "tenebres", "ténèbres", "penombre", "pénombre", "obscur", "obscurite", "obscurité", "nuit", "dissimuler", "cacher", "noir"],
+            jediah: ["gravite", "gravité", "poids", "lourd", "ecraser", "écraser", "chute", "ordre", "loi", "juge", "verdict", "voix", "pesanteur", "sol"],
             shiloh: ["glyphe", "symbole", "rune", "marque", "sceau", "sceaux", "encre", "tracer", "tatouage", "graver", "calligraphie", "signe"],
-            ioseph: ["voix", "verbe", "parole", "cri", "mot", "decret", "décret", "son", "resonance", "parler", "souffle", "ordre", "echo", "hurlement"],
-            sinai: ["esprit", "illusion", "pensee", "pensée", "songe", "materialisation", "mirage", "idee", "idée", "reve", "rêve", "mental"],
-            eben: ["destin", "fils", "fil", "chaine", "chaîne", "trame", "probabilite", "futur", "tisseur", "chance", "presage", "présage", "augure"],
-            tovi: ["vide", "neant", "néant", "effacer", "disparition", "gouffre", "oubli", "dissolution", "ravin", "amnesie", "amnésie", "oublier", "rien"]
+            iosha: ["lumiere", "lumière", "soleil", "aurore", "eclat", "éclat", "briller", "aveugler", "feu", "clarte", "clarté", "rayon", "incandescent", "losha"],
+            sinai: ["connaissance", "savoir", "pensee", "pensée", "esprit", "lire", "memoire", "mémoire", "verite", "vérité", "deviner", "mental", "intention"],
+            eben: ["reve", "rêve", "cauchemar", "sommeil", "dormir", "songe", "illusion", "hallucination", "tisseur", "mirage", "assoupir"],
+            tovi: ["vide", "neant", "néant", "effacer", "disparition", "gouffre", "oubli", "dissolution", "amnesie", "amnésie", "oublier", "rien", "trace"]
         };
 
         /* ==========================================================================
-           LES 13 QUESTIONS SANS RETOUR
+           LES 13 QUESTIONS DU RITUEL (MISES À JOUR SELON LE CODEX)
            ========================================================================== */
         const RITUAL_QUESTIONS = [
             {
                 text: "Face au corps d'un ennemi vaincu qui agonise dans la boue, quel geste t'impose ta conscience ?",
                 answers: [
-                    { text: "Poser mes mains sur sa plaie pour adoucir son supplice, sans souci de sa faute.", apostle: "simon" },
-                    { text: "L'écouter murmurer son secret ou son repentir avant que son souffle ne s'éteigne.", apostle: "ovid" },
-                    { text: "Ordonner à la troupe de poursuivre sa marche sans perdre un seul instant.", apostle: "jediah" },
-                    { text: "Effacer discrètement ses insignes pour que sa dépouille repose sans être profanée.", apostle: "tovi" }
+                    { text: "Poser mes mains sur sa plaie pour apaiser sa souffrance, sans souci de sa faute.", apostle: "simon" },
+                    { text: "Recueillir son dernier souffle pour entendre ce qu'il emporte dans la mort.", apostle: "ovid" },
+                    { text: "L'immobiliser sous le poids implacable de la justice de l'Apothéose.", apostle: "jediah" },
+                    { text: "Effacer toute trace de son passage pour qu'il retourne au néant sans sépulture.", apostle: "tovi" }
                 ]
             },
             {
                 text: "Une horloge mécanique antique s'arrête net lors d'une veillée. Que ressens-tu dans ce silence soudain ?",
                 answers: [
-                    { text: "La certitude que chaque instant qui s'enfuit est un fil tendu par le destin.", apostle: "eben" },
-                    { text: "La tentation d'arrêter le flux du temps pour savourer cette seconde éternelle.", apostle: "zohar" },
-                    { text: "L'envie de démonter chaque rouage pour percer le génie de son bâtisseur.", apostle: "ian" },
-                    { text: "Un vertige devant l'immensité du vide et l'illusion des heures qui passent.", apostle: "tovi" }
+                    { text: "La fascination de pouvoir suspendre le cours du temps et figer cet instant.", apostle: "zohar" },
+                    { text: "L'envie de démonter ses rouages de cuivre pour comprendre la structure de la matière.", apostle: "ian" },
+                    { text: "L'impression de glisser dans un rêve éveillé où le sommeil et la réalité se mêlent.", apostle: "eben" },
+                    { text: "La certitude que tout finirait par s'effacer dans le vide absolu.", apostle: "tovi" }
                 ]
             },
             {
-                text: "Enfermé dans une cellule de pierre sans issue apparente, où cherches-tu ton salut ?",
+                text: "Enfermé dans un cachot sans issue apparente, où cherches-tu ton salut ?",
                 answers: [
-                    { text: "Dans la fragilité cachée de la matière : fissurer la roche ou faire céder les gonds.", apostle: "ian" },
-                    { text: "Dans la recherche d'une faille invisible, un recoin où l'espace pourrait céder.", apostle: "amon" },
-                    { text: "Dans un serment prononcé à voix haute avec assez de force pour faire plier le geôlier.", apostle: "ioseph" },
-                    { text: "Dans l'obscurité du cachot, où mon ombre peut se fondre et tromper les sentinelles.", apostle: "jacob" }
+                    { text: "Dans la fragilité de la pierre : ramollir le mortier ou desceller les barreaux.", apostle: "ian" },
+                    { text: "Dans une faille de l'espace, un recoin où la distance pourrait se plier.", apostle: "amon" },
+                    { text: "Dans les ombres épaisses des angles du mur pour tromper la ronde du geôlier.", apostle: "jacob" },
+                    { text: "Dans l'esprit du garde, en devinant ses pensées et ses failles intérieures.", apostle: "sinai" }
                 ]
             },
             {
                 text: "Deux frères s'entredéchirent pour l'héritage d'un domaine. Comment interviens-tu ?",
                 answers: [
-                    { text: "Je proclame la loi de Kètrònn : la hiérarchie doit régner sans compromis d'humeur.", apostle: "jediah" },
-                    { text: "Je trace entre eux un symbole de serment sacré qui les liera sous peine de malédiction.", apostle: "shiloh" },
-                    { text: "Je leur rappelle le temps compté qu'il leur reste à vivre ensemble sous le ciel.", apostle: "zohar" },
-                    { text: "Je les laisse à leur querelle futile : nul ne possède vraiment la terre d'Aloës.", apostle: "tovi" }
+                    { text: "J'impose la sentence avec autorité pour les contraindre à plier genou devant l'ordre.", apostle: "jediah" },
+                    { text: "Je trace entre eux un glyphe de serment sacré qui les liera sous peine de brûlure.", apostle: "shiloh" },
+                    { text: "Je projette une lumière vive entre leurs lames pour briser leur fureur aveugle.", apostle: "iosha" },
+                    { text: "Je sonde leurs esprits pour dévoiler publiquement leurs véritables intentions.", apostle: "sinai" }
                 ]
             },
             {
-                text: "Quelle vision d'un monde parfait résonne le plus au fond de ton être ?",
+                text: "Quelle vision d'un monde accompli résonne le plus au fond de ton être ?",
                 answers: [
-                    { text: "Un monde où la maladie, la souffrance et la faim sont bannies de chaque foyer.", apostle: "simon" },
-                    { text: "Un empire où l'ordre, la discipline et les lois saintes sont respectés au mot près.", apostle: "jediah" },
-                    { text: "Un univers où les pensées les plus nobles peuvent prendre chair et embellir le réel.", apostle: "sinai" },
-                    { text: "Un chemin infini sans frontières, où nulle barrière n'entrave le voyageur.", apostle: "amon" }
+                    { text: "Un monde où la maladie, la douleur et les blessures sont bannies de chaque foyer.", apostle: "simon" },
+                    { text: "Un monde baigné par la clarté pure de Lòshà, sans aucune zone d'ombre.", apostle: "iosha" },
+                    { text: "Un monde sans frontières ni murs, où chaque distance se franchit en un pas.", apostle: "amon" },
+                    { text: "Un monde où les songes les plus doux apaisent l'existence tourmentée des hommes.", apostle: "eben" }
                 ]
             },
             {
-                text: "Devant un livre maudit scellé par une rune inconnue, quelle pulsion l'emporte ?",
+                text: "Devant un grimoire scellé par une rune inconnue, quelle pulsion l'emporte ?",
                 answers: [
-                    { text: "Recopier méticuleusement le sceau pour comprendre son langage secret.", apostle: "shiloh" },
-                    { text: "Sonder les lignes du futur pour deviner si son ouverture causera la ruine.", apostle: "eben" },
-                    { text: "Visualiser ce qu'il renferme par la seule force de l'intuition et de l'esprit.", apostle: "sinai" },
-                    { text: "Le jeter dans les braises : certaines connaissances doivent retourner au néant.", apostle: "tovi" }
+                    { text: "Graver ou recopier méticuleusement le symbole pour percer sa mécanique rituelle.", apostle: "shiloh" },
+                    { text: "Absorber tout le savoir qu'il contient pour ne plus rien ignorer de ce monde.", apostle: "sinai" },
+                    { text: "Le réduire en poussière et dissoudre son contenu dans l'oubli.", apostle: "tovi" },
+                    { text: "Sentir le poids écrasant du secret qu'il renferme avant même de l'ouvrir.", apostle: "jediah" }
                 ]
             },
             {
-                text: "Une tempête de neige bloque votre caravane en montagne. Que murmures-tu au vent ?",
+                text: "Une tempête glaciale venue de Dàskà bloque votre caravane. Que fais-tu face aux éléments ?",
                 answers: [
-                    { text: "Un décret impérieux pour ordonner au blizzard de s'écarter de notre chemin.", apostle: "ioseph" },
-                    { text: "Une prière pour réchauffer le sang engourdi de ceux qui marchent à mes côtés.", apostle: "simon" },
-                    { text: "Un appel aux esprits de ceux qui ont péri ici pour qu'ils nous guident dans le blanc.", apostle: "ovid" },
-                    { text: "Rien : j'accueille la tempête comme le miroir de notre propre insignifiance.", apostle: "jacob" }
+                    { text: "J'allume un éclat de lumière chaude pour guider nos pas dans le blizzard.", apostle: "iosha" },
+                    { text: "Je réchauffe les corps engourdis de mes compagnons pour préserver leur souffle de vie.", apostle: "simon" },
+                    { text: "J'écoute les murmures des voyageurs morts jadis dans ces cols enneigés.", apostle: "ovid" },
+                    { text: "Je m'abrite dans l'ombre des rochers en attendant que la tourmente passe.", apostle: "jacob" }
                 ]
             },
             {
-                text: "Quelle douleur te semblerait la plus insupportable au cours de ton existence ?",
+                text: "Quelle épreuve te semblerait la plus insupportable au cours de ton existence ?",
                 answers: [
-                    { text: "Entendre sans répit les cris de souffrance de chaque être vivant qui m'entoure.", apostle: "simon" },
-                    { text: "Voir mon propre corps se pétrifier et devenir inerte pierre par pierre.", apostle: "ian" },
-                    { text: "Être réduit à un silence forcé et ne plus pouvoir prononcer un mot sans effroi.", apostle: "ioseph" },
-                    { text: "Sentir ma propre mémoire s'effilocher jusqu'à oublier le visage des miens.", apostle: "tovi" }
+                    { text: "Entendre sans répit toutes les pensées et les mensonges des gens autour de moi.", apostle: "sinai" },
+                    { text: "Voir ma propre chair se figer lentement en pierre froide et inerte.", apostle: "ian" },
+                    { text: "Ne plus jamais pouvoir dormir et errer entre veille et cauchemar.", apostle: "eben" },
+                    { text: "Sentir mes propres souvenirs s'effacer jusqu'à oublier mon propre nom.", apostle: "tovi" }
                 ]
             },
             {
-                text: "Dans une galerie de statues anciennes, vers laquelle ton regard se porte-t-il ?",
+                text: "Dans la grande nef de Kètrònn, vers quelle statue ton regard se porte-t-il ?",
                 answers: [
                     { text: "Celle d'un colosse taillé dans un granit brut défiant l'usure des siècles.", apostle: "ian" },
-                    { text: "Celle d'une silhouette encapuchonnée dont le visage demeure voilé dans l'ombre.", apostle: "jacob" },
-                    { text: "Celle d'un veilleur tourné vers le ciel, dont les yeux semblent voir demain.", apostle: "eben" },
-                    { text: "Celle d'un marcheur aux sandales usées, prêt à enjamber l'abîme.", apostle: "amon" }
+                    { text: "Celle d'une silhouette voilée dont l'ombre semble bouger indépendamment de la pierre.", apostle: "jacob" },
+                    { text: "Celle d'un marcheur prêt à fendre l'horizon vers des terres inconnues.", apostle: "amon" },
+                    { text: "Celle d'un veilleur aux yeux clos, bercé par des songes prophétiques.", apostle: "eben" }
                 ]
             },
             {
-                text: "Un souverain te demande d'inventer une arme nouvelle pour la gloire de sa caste. Que conçois-tu ?",
+                text: "Un dignitaire te demande de concevoir une relique de défense pour sa cité. Que crées-tu ?",
                 answers: [
-                    { text: "Un glaive dont le fil suspend le souffle de celui qu'il effleure.", apostle: "zohar" },
-                    { text: "Un étendard frappé d'un glyphe qui foudroie la volonté des traîtres.", apostle: "shiloh" },
-                    { text: "Un cor d'ivoire dont la tonalité brise les remparts de pierre.", apostle: "ioseph" },
-                    { text: "Un mirage lumineux capable de faire croire à l'ennemi qu'il affronte dix mille hommes.", apostle: "sinai" }
+                    { text: "Un sablier d'argent capable de ralentir les assaillants franchissant la porte.", apostle: "zohar" },
+                    { text: "Un pilier gravé de glyphes qui brûle quiconque approche avec de mauvaises intentions.", apostle: "shiloh" },
+                    { text: "Un miroir solaire qui projette un rayon aveuglant sur les lignes ennemies.", apostle: "iosha" },
+                    { text: "Une pierre de seuil qui décuple la pesanteur de quiconque tente de forcer le passage.", apostle: "jediah" }
                 ]
             },
             {
-                text: "Un spectre apparaît sur le seuil d'une chapelle abandonnée. Que fais-tu ?",
+                text: "Un spectre apparaît sur le seuil d'une chapelle abandonnée. Comment réagis-tu ?",
                 answers: [
-                    { text: "Je m'approche sans crainte pour lui demander quel fardeau le retient parmi nous.", apostle: "ovid" },
-                    { text: "Je matérialise une barrière spirituelle pour l'empêcher d'approcher des vivants.", apostle: "sinai" },
-                    { text: "J'étudie la lumière étrange qu'il projette pour comprendre s'il est âme ou illusion.", apostle: "jacob" },
-                    { text: "Je fends la distance pour me placer entre lui et ceux qu'il pourrait effrayer.", apostle: "amon" }
+                    { text: "Je m'approche sans crainte pour dialoguer avec ce défunt et hâter son repos.", apostle: "ovid" },
+                    { text: "Je dissipe l'apparition par un trait de lumière pure et tranchante.", apostle: "iosha" },
+                    { text: "Je me glisse dans l'ombre de la nef pour observer s'il s'agit d'un piège.", apostle: "jacob" },
+                    { text: "Je franchis l'espace en un bond pour m'interposer entre lui et les miens.", apostle: "amon" }
                 ]
             },
             {
-                text: "Face à un choix déchirant où chaque issue brise un cœur, sur quoi reposes-tu ta décision ?",
+                text: "Face à un dilemme où chaque issue brise une vie, sur quoi reposes-tu ta décision ?",
                 answers: [
-                    { text: "Sur la ligne du destin : ce qui doit être accompli ne peut être évité.", apostle: "eben" },
-                    { text: "Sur la loi sacrée édictée par ceux qui détiennent l'autorité légitime.", apostle: "jediah" },
-                    { text: "Sur la préservation absolue du plus grand nombre de vies possibles.", apostle: "simon" },
-                    { text: "Sur l'équilibre entre la lumière et les ténèbres que ce choix va engendrer.", apostle: "jacob" }
+                    { text: "Sur l'autorité de la loi sacrée et le maintien de l'équilibre.", apostle: "jediah" },
+                    { text: "Sur la préservation absolue du plus grand nombre de vies humaines.", apostle: "simon" },
+                    { text: "Sur la vérité cachée que je parviens à lire dans le cœur des protagonistes.", apostle: "sinai" },
+                    { text: "Sur la nécessité de figer l'instant avant que l'irréparable ne soit commis.", apostle: "zohar" }
                 ]
             },
             {
-                text: "Dernière parole devant Hàyòm : quel est le secret que ton âme redoute le plus ?",
+                text: "Dernière parole devant Hàyòm : quelle vérité ton âme redoute-t-elle le plus ?",
                 answers: [
-                    { text: "Apprendre l'instant exact et l'heure inéluctable de mon propre trépas.", apostle: "eben" },
-                    { text: "Découvrir que le monde d'Aloës n'est qu'un songe sans substance ni fin.", apostle: "sinai" },
-                    { text: "Réaliser que le repos éternel n'est qu'une obscurité muette sans rédemption.", apostle: "ovid" },
-                    { text: "Percevoir simultanément chaque passé et chaque avenir sans jamais vivre le présent.", apostle: "zohar" }
+                    { text: "Percevoir simultanément chaque passé et chaque futur sans jamais vivre le présent.", apostle: "zohar" },
+                    { text: "Découvrir que toute existence n'est qu'un songe fragile prêt à se dissoudre.", apostle: "eben" },
+                    { text: "Réaliser que mon simple toucher peut flétrir et éteindre ce que j'aime.", apostle: "ovid" },
+                    { text: "Porter dans ma chair la marque douloureuse de chaque acte accompli.", apostle: "shiloh" }
                 ]
             }
         ];
@@ -488,56 +646,95 @@
         const SACRIFICE_DILEMMAS = {
             zohar: {
                 lossText: "Sacrifier tout souvenir de ton passé pour que le temps présent ne s'effondre pas.",
-                echoText: "Tu acceptes de n'avoir jamais existé hier aux yeux de ceux que tu as aimés."
             },
             amon: {
-                lossText: "Condamner un être cher à l'errance éternelle entre deux mondes pour sauver ta patrie.",
-                echoText: "Tu brises l'horizon et laisses une âme innocente flotter dans le vide des lisières."
+                lossText: "Condamner un être cher à l'errance éternelle dans les failles de l'espace pour sauver les tiens.",
             },
             simon: {
-                lossText: "Transférer l'agonie indicible d'un mourant dans la chair d'un enfant pur pour préserver le souffle sacré.",
-                echoText: "Tu guéris un saint en infligeant le martyre à une vie sans défense."
+                lossText: "Transférer l'agonie d'un mourant dans la chair d'un innocent pour préserver le souffle sacré.",
             },
             ovid: {
-                lossText: "Refuser le repos éternel aux défunts et les forcer à veiller sans fin sur le rempart des vivants.",
-                echoText: "Tu profanes le silence de la tombe pour en faire une garnison d'esclaves décharnés."
+                lossText: "Refuser le repos éternel aux défunts et les condamner à veiller sans fin dans le froid de Dàskà.",
             },
             ian: {
-                lossText: "Laisser pétrifier le cœur battant d'un innocent pour forger la pierre d'un sanctuaire inébranlable.",
-                echoText: "Tu achètes l'éternité d'un temple au prix d'un sang vivant figé dans le granit."
+                lossText: "Laisser pétrifier le cœur battant d'un innocent pour sceller la pierre d'un sanctuaire.",
             },
             jacob: {
-                lossText: "Trahir la lumière de ta propre conscience en embrassant une abjection nécessaire pour préserver la paix.",
-                echoText: "Tu deviens le monstre que tous maudiront afin que le mensonge garde les hommes unis."
+                lossText: "Livrer ta propre lumière aux ténèbres et accepter d'être haï de tous pour préserver une paix fragile.",
             },
             jediah: {
-                lossText: "Condamner au bûcher un innocent sachant que sa mort seule évitera l'embrasement de la cité.",
-                echoText: "Tu sacrifies la justice pure au profit du maintien implacable de l'ordre théologique."
+                lossText: "Condamner un innocent au supplice afin que la loi de Kètrònn demeure inviolée.",
             },
             shiloh: {
-                lossText: "Effacer à jamais le nom sacré de ton dieu de tous les écrits pour sauver un seul homme de l'anathème.",
-                echoText: "Tu blasphemes la foi de tout un peuple pour préserver un souffle profane."
+                lossText: "Graver dans ta propre chair le stigmate indélébile d'une faute que tu n'as pas commise.",
             },
-            ioseph: {
-                lossText: "Prononcer un décret qui arrachera la langue et la voix de ton propre sang pour faire taire l'hérésie.",
-                echoText: "Tu condamnes ceux qui t'ont bercé au silence absolu pour préserver la doctrine."
+            iosha: {
+                lossText: "Éteindre à jamais la clarté dans les yeux d'un enfant pour guider une foule perdue dans la nuit.",
             },
             sinai: {
-                lossText: "Remplacer l'esprit lucide d'un fou désespéré par un songe parfait mais factice, détruisant son humanité.",
-                echoText: "Tu assassines sa vérité au nom d'un bonheur illusoire sans réveil."
+                lossText: "Connaître chaque trahison future de tes proches sans jamais avoir le droit de les prévenir.",
             },
             eben: {
-                lossText: "Connaître le destin tragique d'un peuple entier et choisir délibérément de ne rien faire pour ne pas rompre la trame.",
-                echoText: "Tu assistes à la ruine en spectateur complice, sanctifiant le désastre au nom de la fatalité."
+                lossText: "Enfermer l'esprit d'un être aimé dans un rêve doux mais factice, le coupant à jamais du réel.",
             },
             tovi: {
-                lossText: "Effacer de la mémoire du monde l'existence même d'un martyr héroïque pour que sa souffrance ne devienne pas un symbole de guerre.",
-                echoText: "Tu ravis la gloire de son sacrifice pour le précipiter dans le néant de l'oubli complet."
+                lossText: "Effacer de la mémoire du monde le nom d'un martyr pour que sa mort ne déclenche pas une guerre.",
             }
         };
 
         /* ==========================================================================
-           MOTEUR D'ÉCRITURE SACRÉE EN DIRECT (TYPEWRITER EFFECT)
+           GÉNÉRATION DES 12 SILHOUETTES D'APÔTRES SUR L'ARC CÉLESTE
+           ========================================================================== */
+        const APOSTLE_ORDER = ['zohar', 'amon', 'simon', 'ovid', 'ian', 'jacob', 'jediah', 'shiloh', 'iosha', 'sinai', 'eben', 'tovi'];
+
+        function buildApostlesArcSVG() {
+            const group = document.getElementById('apostlesArcGroup');
+            if (!group) return;
+
+            let svgContent = '';
+            const count = APOSTLE_ORDER.length;
+
+            for (let i = 0; i < count; i++) {
+                // Répartition harmonieuse le long de la courbe quadratique M 55 310 Q 500 135 945 310
+                const t = (i + 0.5) / count;
+                const p0 = { x: 55, y: 310 };
+                const p1 = { x: 500, y: 135 };
+                const p2 = { x: 945, y: 310 };
+
+                const x = Math.pow(1 - t, 2) * p0.x + 2 * (1 - t) * t * p1.x + Math.pow(t, 2) * p2.x;
+                const y = Math.pow(1 - t, 2) * p0.y + 2 * (1 - t) * t * p1.y + Math.pow(t, 2) * p2.y;
+
+                // Légère perspective : les apôtres centraux sont un peu plus hauts et majestueux
+                const scale = 0.85 + 0.18 * Math.sin(t * Math.PI);
+                const apKey = APOSTLE_ORDER[i];
+
+                svgContent += `
+                    <g id="apostle-sil-${apKey}" class="apostle-figure" transform="translate(${x.toFixed(1)}, ${(y - 8).toFixed(1)}) scale(${scale.toFixed(2)})">
+                        <!-- Halo discret de l'Apôtre -->
+                        <circle cx="0" cy="-54" r="18" fill="#fff8e1" opacity="0.25"/>
+                        <!-- Tête voilée -->
+                        <ellipse cx="0" cy="-54" rx="8.5" ry="10" fill="url(#apostleBodyGrad)"/>
+                        <!-- Corps / Robe longue -->
+                        <path d="M -19 2 C -17 -32, -10 -41, 0 -41 C 10 -41, 17 -32, 19 2 Z" fill="url(#apostleBodyGrad)"/>
+                    </g>
+                `;
+            }
+
+            group.innerHTML = svgContent;
+        }
+
+        function highlightApostleSilhouettes(apostleKeys = []) {
+            APOSTLE_ORDER.forEach(k => {
+                const el = document.getElementById(`apostle-sil-${k}`);
+                if (el) {
+                    if (apostleKeys.includes(k)) el.classList.add('awakened');
+                    else el.classList.remove('awakened');
+                }
+            });
+        }
+
+        /* ==========================================================================
+           MOTEUR D'ÉCRITURE SACRÉE ALIGNÉ À GAUCHE
            ========================================================================== */
         let currentTypewriterTimeouts = [];
 
@@ -546,7 +743,7 @@
             currentTypewriterTimeouts = [];
         }
 
-        function typeWriterEffect(targetElement, fullText, speed = 26, onComplete = null) {
+        function typeWriterEffect(targetElement, fullText, speed = 22, onComplete = null) {
             targetElement.textContent = "";
             targetElement.classList.add("sacred-cursor");
             let charIndex = 0;
@@ -555,7 +752,8 @@
                 if (charIndex < fullText.length) {
                     targetElement.textContent += fullText.charAt(charIndex);
                     charIndex++;
-                    const delay = (fullText.charAt(charIndex - 1) === '.' || fullText.charAt(charIndex - 1) === '?' || fullText.charAt(charIndex - 1) === ',') ? speed * 3.5 : speed;
+                    const ch = fullText.charAt(charIndex - 1);
+                    const delay = (ch === '.' || ch === '?' || ch === ',' || ch === '…') ? speed * 3 : speed;
                     const timeoutId = setTimeout(nextChar, delay);
                     currentTypewriterTimeouts.push(timeoutId);
                 } else {
@@ -575,7 +773,7 @@
         }
 
         /* ==========================================================================
-           MOTEUR NARRATIF PAS À PAS (FONDU SACRÉ & SAISIES SANS CADRE)
+           MOTEUR NARRATIF PAS À PAS
            ========================================================================== */
         const stage = document.getElementById('sacredStage');
 
@@ -584,28 +782,41 @@
             stage.innerHTML = `<div class="holy-fade space-y-8">${html}</div>`;
         }
 
-        // Introduction dialoguée au clic
+        // Bloc standardisé pour les paroles d'Hàyòm ou Caïphe : fixé à gauche pour une lecture fluide
+        function voiceBlockHTML(speakerLabel, speechId = "voiceSpeech", extraClasses = "") {
+            return `
+                <div class="w-full max-w-2xl mx-auto text-left bg-white/45 backdrop-blur-[2px] px-6 py-5 rounded-2xl border-l-2 border-softGold/70 shadow-sm ${extraClasses}">
+                    <span class="block text-xs font-cinzel tracking-widest uppercase text-softGold mb-2">${speakerLabel}</span>
+                    <p id="${speechId}" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4.5rem]"></p>
+                </div>
+            `;
+        }
+
         const INTRO_DIALOGUES = [
             "« Âme sans nom... approche dans cette clarté où le temps n'a point d'emprise. »",
-            "« Les Douze Apôtres se tiennent à mes côtés en silence. Leurs regards traversent ton essence. »",
-            "« Avant que tu ne sois jeté sur la terre âpre d'Aloës, révèle-nous chaque trait de ton existence. »"
+            "« Les Douze Apôtres forment un cercle silencieux autour de nous. Leurs regards traversent ton essence. »",
+            "« Nul ne foule la Terre d'Aloës sans porter l'empreinte d'un Don. Avant ton Éveil, révèle-nous qui tu es. »"
         ];
         let introIdx = 0;
 
         function showIntroStep() {
+            document.body.classList.remove('caiphe-mode');
+            highlightApostleSilhouettes([]);
+
             if (introIdx < INTRO_DIALOGUES.length) {
+                if (introIdx === 1) highlightApostleSilhouettes(APOSTLE_ORDER);
                 renderScene(`
-                    <div class="cursor-pointer py-10 select-none group" onclick="nextIntroDialogue()">
-                        <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                        <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-12 opacity-0 pointer-events-none transition">
-                            Touchez pour écouter Hàyòm <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    <div class="cursor-pointer py-4 select-none group" onclick="nextIntroDialogue()">
+                        ${voiceBlockHTML("Hàyòm • Le Premier Porte-Lumière")}
+                        <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                            Touchez pour écouter Hàyòm <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                         </p>
                     </div>
                 `);
                 typeWriterEffect(
                     document.getElementById('voiceSpeech'),
                     INTRO_DIALOGUES[introIdx],
-                    24,
+                    22,
                     () => revealAfterTyping('#continueHint')
                 );
             } else {
@@ -621,20 +832,20 @@
         /* 1. Prénom */
         function askFirstName() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-4 max-w-md mx-auto pt-2">
-                    <input type="text" id="answerField" class="sacred-input w-full text-center" placeholder="Ton prénom..." onkeydown="if(event.key === 'Enter') submitFirstName()">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-md mx-auto pt-2 text-center">
+                    <input type="text" id="answerField" class="sacred-input w-full" placeholder="Ton prénom..." onkeydown="if(event.key === 'Enter') submitFirstName()">
                     <div>
-                        <button onclick="submitFirstName()" class="text-xs font-cinzel text-softGold hover:text-sanctuary-900 uppercase tracking-widest transition">
-                            Confier son prénom <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        <button onclick="submitFirstName()" class="px-6 py-2.5 rounded-xl bg-sanctuary-900/90 hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Confier son prénom <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                "« Quel est le premier son par lequel les hommes t'appelleront ? »",
-                25,
+                "« Quel est le premier son par lequel les hommes d'Aloës t'appelleront ? »",
+                22,
                 () => {
                     revealAfterTyping('#inputGroup');
                     const field = document.getElementById('answerField');
@@ -645,19 +856,19 @@
 
         function submitFirstName() {
             const val = document.getElementById('answerField').value.trim();
-            character.firstName = val || "Soren";
+            character.firstName = val || "Sòren";
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="askLastName()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Poursuivre <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="askLastName()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 `« ${character.firstName}... Que ce souffle commence à te donner chair. »`,
-                25,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
@@ -665,20 +876,20 @@
         /* 2. Nom */
         function askLastName() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-4 max-w-md mx-auto pt-2">
-                    <input type="text" id="answerField" class="sacred-input w-full text-center" placeholder="Ton nom..." onkeydown="if(event.key === 'Enter') submitLastName()">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-md mx-auto pt-2 text-center">
+                    <input type="text" id="answerField" class="sacred-input w-full" placeholder="Ton nom de famille..." onkeydown="if(event.key === 'Enter') submitLastName()">
                     <div>
-                        <button onclick="submitLastName()" class="text-xs font-cinzel text-softGold hover:text-sanctuary-900 uppercase tracking-widest transition">
-                            Inscrire son nom <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        <button onclick="submitLastName()" class="px-6 py-2.5 rounded-xl bg-sanctuary-900/90 hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Inscrire son nom <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                "« Et quel nom de famille ou de lignée résonnera après ton prénom ? »",
-                25,
+                "« Et quel nom de lignée résonnera après ton prénom ? »",
+                22,
                 () => {
                     revealAfterTyping('#inputGroup');
                     const field = document.getElementById('answerField');
@@ -689,19 +900,19 @@
 
         function submitLastName() {
             const val = document.getElementById('answerField').value.trim();
-            character.lastName = val || "Kaelen";
+            character.lastName = val || "Kàelen";
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="askGender()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Poursuivre <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="askGender()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                `« Ainsi les registres d'Aloës te nommeront ${character.firstName} ${character.lastName}. »`,
-                25,
+                `« Ainsi les registres de l'Apothéose te nommeront ${character.firstName} ${character.lastName}. »`,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
@@ -709,15 +920,15 @@
         /* 3. Genre */
         function askGender() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="genderChoices" class="opacity-0 pointer-events-none flex flex-wrap justify-center gap-4 max-w-md mx-auto pt-4">
-                    <button onclick="submitGender('Masculin')" class="px-5 py-2.5 rounded-xl border border-sanctuary-300 hover:border-sanctuary-800 bg-white/70 hover:bg-white text-xs font-cinzel uppercase tracking-wider text-sanctuary-900 transition">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="genderChoices" class="opacity-0 pointer-events-none flex flex-wrap justify-center gap-4 max-w-xl mx-auto pt-4">
+                    <button onclick="submitGender('Masculin')" class="px-6 py-3 rounded-xl border border-sanctuary-300 hover:border-sanctuary-900 bg-white/80 hover:bg-white text-sm font-cinzel uppercase tracking-wider text-sanctuary-900 transition shadow-sm">
                         Masculin
                     </button>
-                    <button onclick="submitGender('Féminin')" class="px-5 py-2.5 rounded-xl border border-sanctuary-300 hover:border-sanctuary-800 bg-white/70 hover:bg-white text-xs font-cinzel uppercase tracking-wider text-sanctuary-900 transition">
+                    <button onclick="submitGender('Féminin')" class="px-6 py-3 rounded-xl border border-sanctuary-300 hover:border-sanctuary-900 bg-white/80 hover:bg-white text-sm font-cinzel uppercase tracking-wider text-sanctuary-900 transition shadow-sm">
                         Féminin
                     </button>
-                    <button onclick="submitGender('Autre / Indéfini')" class="px-5 py-2.5 rounded-xl border border-sanctuary-300 hover:border-sanctuary-800 bg-white/70 hover:bg-white text-xs font-cinzel uppercase tracking-wider text-sanctuary-900 transition">
+                    <button onclick="submitGender('Indéfini / Au-delà')" class="px-6 py-3 rounded-xl border border-sanctuary-300 hover:border-sanctuary-900 bg-white/80 hover:bg-white text-sm font-cinzel uppercase tracking-wider text-sanctuary-900 transition shadow-sm">
                         Indéfini / Au-delà
                     </button>
                 </div>
@@ -725,7 +936,7 @@
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 "« Sous quelle nature corporelle marcheras-tu parmi les enfants d'Aloës ? »",
-                25,
+                22,
                 () => revealAfterTyping('#genderChoices')
             );
         }
@@ -733,17 +944,17 @@
         function submitGender(genderVal) {
             character.gender = genderVal;
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="askAge()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Poursuivre <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="askAge()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                `« Ton essence s'incarne en ce souffle. »`,
-                25,
+                `« Ton enveloppe s'incarne selon ce dessein. »`,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
@@ -751,20 +962,20 @@
         /* 4. Âge */
         function askAge() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-4 max-w-xs mx-auto pt-2">
-                    <input type="number" id="answerField" min="1" max="150" class="sacred-input w-full text-center" placeholder="20" onkeydown="if(event.key === 'Enter') submitAge()">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
+                    <input type="number" id="answerField" min="1" max="150" class="sacred-input w-full" placeholder="20" onkeydown="if(event.key === 'Enter') submitAge()">
                     <div>
-                        <button onclick="submitAge()" class="text-xs font-cinzel text-softGold hover:text-sanctuary-900 uppercase tracking-widest transition">
-                            Fixer l'âge <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        <button onclick="submitAge()" class="px-6 py-2.5 rounded-xl bg-sanctuary-900/90 hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Fixer l'âge <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                "« Combien d'hivers ton être aura-t-il traversés au jour où commence ton périple ? »",
-                25,
+                "« Combien d'hivers ton être aura-t-il traversés au jour où commence ton périple ? (L'Éveil survient à 13 ans). »",
+                22,
                 () => {
                     revealAfterTyping('#inputGroup');
                     const field = document.getElementById('answerField');
@@ -778,37 +989,37 @@
             const val = parseInt(rawVal, 10);
             character.age = (!isNaN(val) && val > 0) ? val : 20;
 
-            let ageComment = "la sève de la jeunesse coule encore en toi.";
-            if (character.age >= 70) ageComment = "le crépuscule d'une longue existence a façonné ta mémoire.";
+            let ageComment = "la sève de la jeunesse et ton Don fraîchement éveillé brûlent encore en toi.";
+            if (character.age >= 70) ageComment = "le crépuscule d'une longue existence a façonné ta mémoire et ta maîtrise.";
             else if (character.age >= 50) ageComment = "le poids des ans a déjà instruit ta sagesse.";
             else if (character.age >= 35) ageComment = "la pleine maturité guide la sûreté de tes décisions.";
-            else if (character.age < 16) ageComment = "à peine sorti du rite de l'enfance, le monde te paraîtra immense.";
+            else if (character.age <= 13) ageComment = "ton Éveil vient tout juste d'avoir lieu sous l'épreuve du Tòhòra.";
 
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="askHeight()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Poursuivre <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="askHeight()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 `« ${character.age} ans... ${ageComment} »`,
-                25,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
 
-        /* 4. Taille */
+        /* 5. Taille */
         function askHeight() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-4 max-w-xs mx-auto pt-2">
-                    <input type="number" id="answerField" min="50" max="400" class="sacred-input w-full text-center" placeholder="175" onkeydown="if(event.key === 'Enter') submitHeight()">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
+                    <input type="number" id="answerField" min="50" max="400" class="sacred-input w-full" placeholder="175" onkeydown="if(event.key === 'Enter') submitHeight()">
                     <div>
-                        <button onclick="submitHeight()" class="text-xs font-cinzel text-softGold hover:text-sanctuary-900 uppercase tracking-widest transition">
-                            Établir la stature <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        <button onclick="submitHeight()" class="px-6 py-2.5 rounded-xl bg-sanctuary-900/90 hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Établir la stature <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
@@ -816,7 +1027,7 @@
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 "« Quelle sera ta stature entre terre et ciel, en centimètres ? »",
-                25,
+                22,
                 () => {
                     revealAfterTyping('#inputGroup');
                     const field = document.getElementById('answerField');
@@ -832,38 +1043,38 @@
 
             let heightComment = `Ton ombre s'élèvera à ${character.height} cm au-dessus du sol.`;
             if (character.height >= 230) {
-                heightComment = `Une silhouette cyclopéenne de ${character.height} cm... Les mortels lèveront la tête avec effroi.`;
+                heightComment = `Une silhouette colossale de ${character.height} cm... Les mortels lèveront la tête avec effroi.`;
             } else if (character.height >= 195) {
-                heightComment = `Une haute stature de ${character.height} cm qui dominera sans peine la foule des cités.`;
+                heightComment = `Une haute stature de ${character.height} cm qui dominera sans peine les places des cités.`;
             } else if (character.height <= 145) {
                 heightComment = `Un gabarit discret de ${character.height} cm, prompt à se faufiler là où les géants trébuchent.`;
             }
 
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="askWeight()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Poursuivre <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="askWeight()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Poursuivre <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 `« ${heightComment} »`,
-                25,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
 
-        /* 5. Poids (Calcul interne de l'IMC sans jamais le montrer au joueur) */
+        /* 6. Poids (IMC calculé secrètement) */
         function askWeight() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-4 max-w-xs mx-auto pt-2">
-                    <input type="number" id="answerField" min="20" max="400" class="sacred-input w-full text-center" placeholder="70" onkeydown="if(event.key === 'Enter') submitWeight()">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="inputGroup" class="opacity-0 pointer-events-none space-y-5 max-w-xs mx-auto pt-2 text-center">
+                    <input type="number" id="answerField" min="20" max="400" class="sacred-input w-full" placeholder="70" onkeydown="if(event.key === 'Enter') submitWeight()">
                     <div>
-                        <button onclick="submitWeight()" class="text-xs font-cinzel text-softGold hover:text-sanctuary-900 uppercase tracking-widest transition">
-                            Peser la chair <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                        <button onclick="submitWeight()" class="px-6 py-2.5 rounded-xl bg-sanctuary-900/90 hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Peser la chair <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
@@ -871,7 +1082,7 @@
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 "« Et quelle sera la masse de cette chair d'argile, en kilogrammes ? »",
-                25,
+                22,
                 () => {
                     revealAfterTyping('#inputGroup');
                     const field = document.getElementById('answerField');
@@ -885,7 +1096,6 @@
             const val = parseInt(rawVal, 10);
             character.weight = (!isNaN(val) && val > 0) ? val : 70;
 
-            // Calcul silencieux de l'IMC pour le calibrage
             const hm = character.height / 100;
             character.bmi = parseFloat((character.weight / (hm * hm)).toFixed(1));
 
@@ -894,7 +1104,6 @@
             else if (character.bmi <= 29.9) character.bmiCategory = "Surpoids";
             else character.bmiCategory = "Corpulence";
 
-            // Préparation des stats automatiques selon Âge & morphologie
             applySecretBmiAndAgeSuggestion();
 
             let weightComment = `${character.weight} kg de chair et de sang.`;
@@ -905,22 +1114,22 @@
             }
 
             renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="showStatsIntroduction()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Entendre l'appel des aptitudes <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="showStatsIntroduction()">
+                    ${voiceBlockHTML("Hàyòm")}
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Entendre l'appel des aptitudes <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 `« Ton enveloppe mortelle est achevée : ${weightComment} »`,
-                25,
+                22,
                 () => revealAfterTyping('#continueHint')
             );
         }
 
-        /* 6. Aspiration de Vie & Statistiques (Base 0, 4 bonus & 2 malus) */
+        /* 7. Statistiques (Base 0, 4 bonus & 2 malus) */
         function applySecretBmiAndAgeSuggestion() {
             character.stats = { force: 0, esprit: 0, agilite: 0, perception: 0, charisme: 0 };
             const age = character.age;
@@ -974,18 +1183,21 @@
 
         function showStatsIntroduction() {
             renderScene(`
-                <div class="cursor-pointer py-6 select-none group" onclick="showStatsEditor()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[5rem]"></p>
-                    <p id="voiceSub" class="text-base font-garamond italic text-sanctuary-600 mt-4 max-w-md mx-auto opacity-0 transition"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Ajuster les caractéristiques <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                <div class="cursor-pointer py-4 select-none group" onclick="showStatsEditor()">
+                    <div class="w-full max-w-2xl mx-auto text-left bg-white/45 backdrop-blur-[2px] px-6 py-5 rounded-2xl border-l-2 border-softGold/70 shadow-sm space-y-4">
+                        <span class="block text-xs font-cinzel tracking-widest uppercase text-softGold">Hàyòm</span>
+                        <p id="voiceSpeech" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
+                        <p id="voiceSub" class="text-lg sm:text-xl font-garamond italic text-sanctuary-700 leading-relaxed opacity-0 transition"></p>
+                    </div>
+                    <p id="continueHint" class="text-sm font-cinzel text-softGold uppercase tracking-widest mt-8 text-center opacity-0 pointer-events-none transition">
+                        Ajuster les caractéristiques <i class="fa-solid fa-chevron-right ml-1.5 text-xs"></i>
                     </p>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 "« Quelle vie désires-tu mener sur terre ? Le souffle naturel de ton corps a déjà esquissé tes faiblesses et tes grandeurs. »",
-                24,
+                21,
                 () => {
                     const sub = document.getElementById('voiceSub');
                     if (sub) {
@@ -993,7 +1205,7 @@
                         typeWriterEffect(
                             sub,
                             "« Tu dois consacrer exactement 4 étincelles de bonus (+1 / +5%) et admettre 2 failles d'infirmité (-1 / -5%) pour tes jets de 1d100. »",
-                            20,
+                            18,
                             () => revealAfterTyping('#continueHint')
                         );
                     }
@@ -1034,13 +1246,13 @@
 
         function showStatsEditor() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[3rem]"></p>
+                ${voiceBlockHTML("Hàyòm")}
                 <div id="statsEditorContainer" class="space-y-6 pt-2 opacity-0 pointer-events-none transition"></div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 "« Harmonise tes attributs devant les Douze Témoins. »",
-                25,
+                22,
                 () => {
                     revealAfterTyping('#statsEditorContainer');
                     renderStatsEditorContent();
@@ -1062,13 +1274,13 @@
             };
 
             let statsHtml = `
-                <div class="flex items-center justify-center gap-6 text-xs font-cinzel text-sanctuary-700 pb-2">
-                    <span class="${budget.bonusUsed === 4 ? 'text-green-700 font-bold' : ''}">Bonus : ${budget.bonusUsed} / 4</span>
-                    <span class="text-sanctuary-300">•</span>
-                    <span class="${budget.malusUsed === 2 ? 'text-green-700 font-bold' : ''}">Malus : ${budget.malusUsed} / 2</span>
+                <div class="flex items-center justify-center gap-6 text-sm font-cinzel text-sanctuary-800 pb-1">
+                    <span class="${budget.bonusUsed === 4 ? 'text-emerald-700 font-bold' : ''}">Bonus : ${budget.bonusUsed} / 4</span>
+                    <span class="text-sanctuary-400">•</span>
+                    <span class="${budget.malusUsed === 2 ? 'text-emerald-700 font-bold' : ''}">Malus : ${budget.malusUsed} / 2</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 max-w-xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 max-w-2xl mx-auto">
             `;
 
             for (const [key, info] of Object.entries(statLabels)) {
@@ -1078,15 +1290,15 @@
                 const signPct = pct >= 0 ? `+${pct}%` : `${pct}%`;
 
                 statsHtml += `
-                    <div class="py-3 px-2 rounded-xl bg-white/70 border border-sanctuary-200 text-center">
-                        <span class="block text-xs font-cinzel font-semibold text-sanctuary-900">${info.name}</span>
-                        <span class="block text-[10px] text-sanctuary-400 italic mb-2">${info.sub}</span>
-                        <div class="flex items-center justify-center gap-2 mb-1">
-                            <button onclick="modifyStatInEditor('${key}', -1)" class="w-6 h-6 rounded border border-sanctuary-300 hover:bg-sanctuary-100 text-xs font-bold transition">-</button>
-                            <span class="text-base font-cinzel font-bold text-sanctuary-900 w-6">${signVal}</span>
-                            <button onclick="modifyStatInEditor('${key}', 1)" class="w-6 h-6 rounded border border-sanctuary-300 hover:bg-sanctuary-100 text-xs font-bold transition">+</button>
+                    <div class="py-4 px-3 rounded-xl bg-white/85 border border-sanctuary-300 text-center shadow-sm">
+                        <span class="block text-sm font-cinzel font-bold text-sanctuary-900">${info.name}</span>
+                        <span class="block text-xs text-sanctuary-500 italic mb-3">${info.sub}</span>
+                        <div class="flex items-center justify-center gap-2.5 mb-1.5">
+                            <button onclick="modifyStatInEditor('${key}', -1)" class="w-8 h-8 rounded-lg border border-sanctuary-300 hover:bg-sanctuary-100 text-base font-bold transition">-</button>
+                            <span class="text-xl font-cinzel font-bold text-sanctuary-900 w-8">${signVal}</span>
+                            <button onclick="modifyStatInEditor('${key}', 1)" class="w-8 h-8 rounded-lg border border-sanctuary-300 hover:bg-sanctuary-100 text-base font-bold transition">+</button>
                         </div>
-                        <span class="text-[11px] font-mono ${pct > 0 ? 'text-sanctuary-900 font-bold' : (pct < 0 ? 'text-red-600 font-bold' : 'text-sanctuary-400')}">${signPct}</span>
+                        <span class="text-xs font-mono ${pct > 0 ? 'text-sanctuary-900 font-bold' : (pct < 0 ? 'text-red-700 font-bold' : 'text-sanctuary-500')}">${signPct}</span>
                     </div>
                 `;
             }
@@ -1095,9 +1307,9 @@
 
             if (budget.isValid) {
                 statsHtml += `
-                    <div class="pt-4">
-                        <button onclick="askGiftChoice()" class="text-xs font-cinzel text-sanctuary-900 hover:text-softGold uppercase tracking-widest transition">
-                            Confirmer et interroger le Don <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                    <div class="pt-4 text-center">
+                        <button onclick="chooseWithGift()" class="px-7 py-3 rounded-xl bg-sanctuary-900 hover:bg-sanctuary-800 text-white text-sm font-cinzel uppercase tracking-widest transition shadow">
+                            Confirmer et sonder l'Éveil du Don <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 `;
@@ -1105,8 +1317,8 @@
                 const diffB = 4 - budget.bonusUsed;
                 const diffM = 2 - budget.malusUsed;
                 statsHtml += `
-                    <p class="text-xs text-sanctuary-500 italic pt-2">
-                        Il reste ${diffB} bonus et ${diffM} malus à placer.
+                    <p class="text-sm text-sanctuary-600 italic pt-2 text-center">
+                        Il reste ${diffB} bonus et ${diffM} malus à répartir.
                     </p>
                 `;
             }
@@ -1114,144 +1326,75 @@
             container.innerHTML = statsHtml;
         }
 
-        /* 7. Choix du Don ou Sans Don */
-        function askGiftChoice() {
-            renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[5rem]"></p>
-                <div id="giftChoicesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-6 text-left opacity-0 pointer-events-none transition">
-                    <div onclick="chooseNoGift()" class="cursor-pointer p-6 rounded-2xl border border-sanctuary-300 bg-white/70 hover:bg-white hover:border-sanctuary-700 transition group">
-                        <span class="block text-xs font-cinzel font-bold text-sanctuary-900 uppercase mb-1">
-                            La Voie sans Don
-                        </span>
-                        <p class="text-xs text-sanctuary-600 italic">
-                            « Je vivrai du labeur de mes mains, libre du fardeau divin. »
-                        </p>
-                        <span class="block text-[10px] font-cinzel text-sanctuary-400 uppercase mt-3">Caste Laòs • Envoi direct sur Terre</span>
-                    </div>
-
-                    <div onclick="chooseWithGift()" class="cursor-pointer p-6 rounded-2xl border border-softGold bg-white hover:border-sanctuary-900 transition group">
-                        <span class="block text-xs font-cinzel font-bold text-sanctuary-900 uppercase mb-1">
-                            L'Éveil d'un Don
-                        </span>
-                        <p class="text-xs text-sanctuary-600 italic">
-                            « Je consens à porter une résonance sacrée sous mes côtes. »
-                        </p>
-                        <span class="block text-[10px] font-cinzel text-softGold uppercase mt-3">Choix libre ou Jugement des 13 questions</span>
-                    </div>
-                </div>
-            `);
-            typeWriterEffect(
-                document.getElementById('voiceSpeech'),
-                "« Vient le moment décisif. Ton corps réclame-t-il le feu d'un don magique, ou préfères-tu marcher sans miracle parmi les simples hommes ? »",
-                24,
-                () => revealAfterTyping('#giftChoicesContainer')
-            );
-        }
-
-        function chooseNoGift() {
-            character.hasGift = false;
-            character.caste = "Laòs";
-            character.lineage = "Gens de la terre et des ateliers";
-            character.giftName = "Sans Don Terrestre (Humain Libre)";
-            character.giftDesc = "L'âme s'enracine dans la simplicité humaine. Échappe aux stigmates magiques et aux décrets des inquisiteurs. Ne porte aucun fragment de Caïphe.";
-            character.affinity = "Bénédiction du labeur profane";
-
-            renderScene(`
-                <div class="cursor-pointer py-8 select-none group" onclick="finishCreation()">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                    <p id="voiceSub" class="text-base font-garamond italic text-sanctuary-600 mt-4 max-w-md mx-auto opacity-0 transition"></p>
-                    <p id="continueHint" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-10 opacity-0 pointer-events-none transition">
-                        Descendre sur terre et recevoir sa fiche <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-                    </p>
-                </div>
-            `);
-            typeWriterEffect(
-                document.getElementById('voiceSpeech'),
-                `« Ton humilité est entendue, ${character.firstName}. Tu appartiendras à la caste des Laòs. »`,
-                25,
-                () => {
-                    const sub = document.getElementById('voiceSub');
-                    if (sub) {
-                        sub.classList.remove('opacity-0');
-                        typeWriterEffect(
-                            sub,
-                            "« Marche sans le fardeau des reliques. Va, accomplis tes jours sur la Terre d'Aloës. »",
-                            22,
-                            () => revealAfterTyping('#continueHint')
-                        );
-                    }
-                }
-            );
-        }
-
+        /* 8. Éveil obligatoire du Don (Plus d'option sans don sur Aloës) */
         function chooseWithGift() {
-            character.hasGift = true;
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[3rem]"></p>
-                <div id="giftPathsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-6 text-left opacity-0 pointer-events-none transition">
-                    <div onclick="startManualGiftCreation()" class="cursor-pointer p-6 rounded-2xl border border-sanctuary-300 bg-white/70 hover:bg-white hover:border-sanctuary-700 transition">
-                        <span class="block text-xs font-cinzel font-bold text-sanctuary-900 uppercase mb-1">
-                            1. Création Libre
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="giftPathsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto pt-4 text-left opacity-0 pointer-events-none transition">
+                    <div onclick="startManualGiftCreation()" class="cursor-pointer p-6 rounded-2xl border border-sanctuary-300 bg-white/85 hover:bg-white hover:border-sanctuary-900 transition shadow-sm">
+                        <span class="block text-sm font-cinzel font-bold text-sanctuary-900 uppercase mb-2">
+                            1. Création Libre du Don
                         </span>
-                        <p class="text-xs text-sanctuary-600 italic">
-                            Choisis ta caste, nomme et décris ton don. Hàyòm révélera ton Apôtre tutélaire.
+                        <p class="text-base text-sanctuary-700 italic leading-relaxed">
+                            Définis ta caste, nomme et décris la manifestation de ton don. Les Douze Témoins révéleront l'Apôtre dont il ruisselle.
                         </p>
                     </div>
 
-                    <div onclick="startRitual13Questions()" class="cursor-pointer p-6 rounded-2xl border border-softGold bg-white hover:border-sanctuary-900 transition">
-                        <span class="block text-xs font-cinzel font-bold text-sanctuary-900 uppercase mb-1">
-                            2. Le Test de Personnalité
+                    <div onclick="startRitual13Questions()" class="cursor-pointer p-6 rounded-2xl border-2 border-softGold bg-white hover:border-sanctuary-900 transition shadow-sm">
+                        <span class="block text-sm font-cinzel font-bold text-sanctuary-900 uppercase mb-2">
+                            2. Le Jugement des 13 Épreuves
                         </span>
-                        <p class="text-xs text-sanctuary-600 italic">
-                            13 situations morales sans retour en arrière. Les Apôtres trancheront ton destin.
+                        <p class="text-base text-sanctuary-700 italic leading-relaxed">
+                            13 dilemmes moraux sans retour en arrière. Ton âme résonnera naturellement avec l'un des Douze Apôtres.
                         </p>
                     </div>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                "« Comment ce pouvoir doit-il se manifester en toi ? »",
-                25,
+                "« Sur Aloës, chaque être humain porte en lui le ruissellement de mon essence depuis l'heure de mon sacrifice. Comment ton Don doit-il se révéler aujourd'hui ? »",
+                21,
                 () => revealAfterTyping('#giftPathsContainer')
             );
         }
 
-        /* 8. Création manuelle avec saisies intégrées sans cadre */
+        /* 9. Création manuelle du don */
         function startManualGiftCreation() {
             renderScene(`
-                <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                <div id="manualGiftForm" class="space-y-6 max-w-md mx-auto pt-4 text-center opacity-0 pointer-events-none transition">
+                ${voiceBlockHTML("Hàyòm")}
+                <div id="manualGiftForm" class="space-y-6 max-w-xl mx-auto pt-2 text-left bg-white/75 p-6 rounded-2xl border border-sanctuary-300 opacity-0 pointer-events-none transition shadow-sm">
                     <div>
-                        <span class="block text-xs font-cinzel text-sanctuary-500 uppercase tracking-wider mb-2">Caste d'Aloës</span>
-                        <select id="manualCaste" class="sacred-input w-full text-center text-sm font-cinzel cursor-pointer">
-                            <option value="Ignis">Ignis (Haute noblesse de Kètrònn)</option>
-                            <option value="Albhos">Albhos (Noblesse urbaine & bourgeois)</option>
-                            <option value="Rizòs">Rizòs (Artisans & ruraux du peuple)</option>
-                            <option value="Allòs">Allòs (Àver porteurs de dons impurs & parias)</option>
+                        <label class="block text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-2">Caste d'Aloës reconnue à l'Éveil</label>
+                        <select id="manualCaste" class="w-full p-3 rounded-xl border border-sanctuary-300 bg-white text-base font-garamond text-sanctuary-900 cursor-pointer focus:border-softGold outline-none">
+                            <option value="Ignis">Ignis — Haute noblesse de Kètrònn (Dons puissants & lignées piliers)</option>
+                            <option value="Albhòs">Albhòs — Noblesse urbaine & bourgeois (Pouvoirs précis, énergie limitée)</option>
+                            <option value="Rizòs">Rizòs — Artisans, maçons & ruraux (Facultés humbles et concrètes)</option>
+                            <option value="Làòs">Làòs — Bas de l'échelle sociale (Don très faible ou hyper-spécifique)</option>
+                            <option value="Àllòs">Àllòs — Parias & maudits (Don jugé impur ou dangereux par le dogme)</option>
                         </select>
                     </div>
 
                     <div>
-                        <span class="block text-xs font-cinzel text-sanctuary-500 uppercase tracking-wider mb-1">Nom du Don</span>
-                        <input type="text" id="manualGiftTitle" class="sacred-input w-full text-center" placeholder="ex: Caresse du Froid Temporel" value="Caresse du Froid Temporel">
+                        <label class="block text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-2">Nom du Don</label>
+                        <input type="text" id="manualGiftTitle" class="w-full p-3 rounded-xl border border-sanctuary-300 bg-white text-lg font-garamond text-sanctuary-900 focus:border-softGold outline-none" placeholder="ex: Caresse du Froid Temporel" value="Caresse du Froid Temporel">
                     </div>
 
                     <div>
-                        <span class="block text-xs font-cinzel text-sanctuary-500 uppercase tracking-wider mb-1">Effet & Manifestation</span>
-                        <textarea id="manualGiftDescription" rows="3" class="sacred-input w-full text-center text-base" placeholder="Décris comment opère ce don...">Permet de ralentir la seconde et figer le souffle d'un adversaire par simple fixation visuelle.</textarea>
+                        <label class="block text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-2">Effet & Manifestation concrète</label>
+                        <textarea id="manualGiftDescription" rows="3" class="w-full p-3 rounded-xl border border-sanctuary-300 bg-white text-base font-garamond text-sanctuary-900 focus:border-softGold outline-none" placeholder="Décris comment opère ce don...">Permet de ralentir la seconde et figer brièvement le geste d'un adversaire par contact visuel.</textarea>
                     </div>
 
-                    <div class="pt-4">
-                        <button onclick="submitManualGift()" class="text-xs font-cinzel text-sanctuary-900 hover:text-softGold uppercase tracking-widest transition">
-                            Sonder l'essence du don <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
+                    <div class="pt-2 text-center">
+                        <button onclick="submitManualGift()" class="px-7 py-3 rounded-xl bg-sanctuary-900 hover:bg-sanctuary-800 text-white text-sm font-cinzel uppercase tracking-widest transition">
+                            Sonder l'essence du don <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
                         </button>
                     </div>
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
-                "« Définis ta caste et ton don. Les Apôtres sonderont la résonance de tes mots. »",
-                25,
+                "« Nomme la faculté qui coule dans tes veines. Les Douze Témoins en reconnaîtront l'origine. »",
+                22,
                 () => revealAfterTyping('#manualGiftForm')
             );
         }
@@ -1297,7 +1440,7 @@
         function submitManualGift() {
             character.caste = document.getElementById('manualCaste').value;
             character.giftName = document.getElementById('manualGiftTitle').value.trim() || "Don Singulier";
-            character.giftDesc = document.getElementById('manualGiftDescription').value.trim() || "Pouvoir éveillé selon la coutume.";
+            character.giftDesc = document.getElementById('manualGiftDescription').value.trim() || "Pouvoir éveillé selon la coutume d'Aloës.";
 
             const analysis = analyzeGiftKeywords(character.giftName, character.giftDesc);
 
@@ -1306,13 +1449,14 @@
             } else {
                 const apostleKey = analysis.apostles[0] || "ian";
                 const profile = APOSTLE_GIFTS[apostleKey] || APOSTLE_GIFTS.ian;
+                highlightApostleSilhouettes([apostleKey]);
                 character.lineage = profile.lineage;
-                character.affinity = `Révélation divine : Résonance avec ${profile.apostle} (Fondement : ${profile.foundation})`;
+                character.affinity = `Ruissellement sacré de ${profile.apostle} (Fondement : ${profile.foundation})`;
                 finishCreation();
             }
         }
 
-        /* 9. Le Test des 13 Questions sans retour */
+        /* 10. Le Test des 13 Questions */
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -1326,7 +1470,7 @@
             apostleAffinityScores = {
                 zohar: 0, amon: 0, simon: 0, ovid: 0,
                 ian: 0, jacob: 0, jediah: 0, shiloh: 0,
-                ioseph: 0, sinai: 0, eben: 0, tovi: 0
+                iosha: 0, sinai: 0, eben: 0, tovi: 0
             };
             ritualStepIndex = 0;
             showRitualQuestion();
@@ -1336,24 +1480,31 @@
             const q = RITUAL_QUESTIONS[ritualStepIndex];
             const shuffledAnswers = shuffleArray(q.answers);
 
+            // Illumine subtilement les apôtres en tête jusqu'ici
+            const sortedLeaders = Object.entries(apostleAffinityScores)
+                .filter(([, sc]) => sc > 0)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 2)
+                .map(([k]) => k);
+            highlightApostleSilhouettes(sortedLeaders);
+
             let answersHtml = shuffledAnswers.map((ans, idx) => `
-                <div onclick="answerRitualQuestion('${ans.apostle}')" class="cursor-pointer p-4 rounded-xl border border-sanctuary-300 hover:border-sanctuary-800 bg-white/70 hover:bg-white transition text-xs font-garamond text-sanctuary-900 leading-relaxed text-left group">
-                    <span class="inline-block w-5 text-softGold font-cinzel">${String.fromCharCode(65 + idx)}.</span>
+                <div onclick="answerRitualQuestion('${ans.apostle}')" class="cursor-pointer p-4 sm:p-5 rounded-xl border border-sanctuary-300 hover:border-sanctuary-900 bg-white/85 hover:bg-white transition text-base sm:text-lg font-garamond text-sanctuary-900 leading-relaxed text-left shadow-sm">
+                    <span class="inline-block w-6 text-softGold font-cinzel font-bold">${String.fromCharCode(65 + idx)}.</span>
                     <span>${ans.text}</span>
                 </div>
             `).join('');
 
             renderScene(`
-                <span class="text-[11px] font-cinzel text-softGold uppercase tracking-widest block">Épreuve ${ritualStepIndex + 1} sur 13</span>
-                <p id="voiceSpeech" class="text-xl sm:text-2xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                <div id="answersContainer" class="space-y-2.5 max-w-xl mx-auto pt-4 opacity-0 pointer-events-none transition">
+                ${voiceBlockHTML(`Hàyòm • Épreuve ${ritualStepIndex + 1} sur 13`)}
+                <div id="answersContainer" class="space-y-3 max-w-2xl mx-auto pt-2 opacity-0 pointer-events-none transition">
                     ${answersHtml}
                 </div>
             `);
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 `« ${q.text} »`,
-                22,
+                20,
                 () => revealAfterTyping('#answersContainer')
             );
         }
@@ -1380,62 +1531,59 @@
                 else if (sc === maxScore && sc > 0) { topApostles.push(key); }
             }
 
-            // Égalité à 3 ou plus : Intervention de Caïphe pour la question impossible de la perte
             if (topApostles.length >= 3) {
                 triggerCaipheDilemmaOfLoss(topApostles);
-            } 
-            // Égalité stricte à 2 : Déroulement canonique de l'anomalie
-            else if (topApostles.length === 2) {
+            } else if (topApostles.length === 2) {
                 triggerCaipheDislocation(topApostles[0], topApostles[1]);
-            } 
-            // Un seul apôtre dominant
-            else {
+            } else {
                 const dominant = topApostles[0] || "simon";
                 const giftProfile = APOSTLE_GIFTS[dominant] || APOSTLE_GIFTS.simon;
+                highlightApostleSilhouettes([dominant]);
 
                 character.isDislocated = false;
                 character.caste = giftProfile.caste;
                 character.lineage = giftProfile.lineage;
                 character.giftName = giftProfile.giftName;
                 character.giftDesc = giftProfile.giftDesc;
-                character.affinity = `Écho de ${giftProfile.apostle} (Fondement : ${giftProfile.foundation})`;
+                character.affinity = `Écho sacré de ${giftProfile.apostle} (Fondement : ${giftProfile.foundation})`;
                 finishCreation();
             }
         }
 
-        /* 10-A. Ultime question de Caïphe sur la Perte (Égalité à 3) */
+        /* 11-A. Égalité à 3 : Ultime question de la Perte */
         function triggerCaipheDilemmaOfLoss(tiedApostles) {
-            // Prépare les choix issus exactement des Apôtres à égalité
+            triggerScreenFracture();
+            highlightApostleSilhouettes(tiedApostles);
+
             let optionsHtml = tiedApostles.map((apKey, idx) => {
-                const dilemma = SACRIFICE_DILEMMAS[apKey] || { lossText: "Consommer une partie de ton âme.", echoText: "" };
+                const dilemma = SACRIFICE_DILEMMAS[apKey] || { lossText: "Consommer une part de ton âme." };
                 const apProfile = APOSTLE_GIFTS[apKey];
                 return `
-                    <div onclick="resolveTieLoss('${apKey}', ${JSON.stringify(tiedApostles).replace(/"/g, '&quot;')})" class="cursor-pointer p-4 rounded-xl border border-sanctuary-300 hover:border-sanctuary-800 bg-white/70 hover:bg-white transition text-xs font-garamond text-sanctuary-900 leading-relaxed text-left group">
-                        <span class="inline-block w-5 text-softGold font-cinzel">${String.fromCharCode(65 + idx)}.</span>
-                        <strong class="font-cinzel text-sanctuary-900 block mb-1">Accepter la perte liée au fondement de ${apProfile.foundation} :</strong>
+                    <div onclick="resolveTieLoss('${apKey}', ${JSON.stringify(tiedApostles).replace(/"/g, '&quot;')})" class="cursor-pointer p-4 sm:p-5 rounded-xl border border-sanctuary-300 hover:border-apotheosisPurple bg-white/90 hover:bg-white transition text-base font-garamond text-sanctuary-900 leading-relaxed text-left shadow-sm">
+                        <span class="inline-block w-6 text-apotheosisPurple font-cinzel font-bold">${String.fromCharCode(65 + idx)}.</span>
+                        <strong class="font-cinzel text-sm text-sanctuary-900 block mb-1">Consentir à la perte liée au fondement de ${apProfile.foundation} :</strong>
                         <p class="italic text-sanctuary-700">${dilemma.lossText}</p>
                     </div>
                 `;
             }).join('');
 
             renderScene(`
-                <span class="text-[11px] font-cinzel text-sanctuary-500 uppercase tracking-widest block">L'Ordre se déchire • Trois ombres se dressent</span>
-                <p id="caipheLossSpeech" class="text-xl sm:text-2xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                <div id="lossContainer" class="space-y-3 max-w-xl mx-auto pt-3 opacity-0 pointer-events-none transition">
-                    <p id="caipheLossContext" class="text-xs font-garamond italic text-sanctuary-600 max-w-lg mx-auto pb-2"></p>
+                ${voiceBlockHTML("Une voix fissurée s'élève dans le silence", "caipheLossSpeech", "border-apotheosisPurple bg-white/70")}
+                <div id="lossContainer" class="space-y-3 max-w-2xl mx-auto pt-2 opacity-0 pointer-events-none transition">
+                    <p id="caipheLossContext" class="text-base sm:text-lg font-garamond italic text-sanctuary-800 max-w-2xl mx-auto text-left pb-2"></p>
                     ${optionsHtml}
                 </div>
             `);
 
             typeWriterEffect(
                 document.getElementById('caipheLossSpeech'),
-                "« Trois échos parfaits... Non, le ciel d'Aloës ne pliera jamais sous trois voix simultanées. »",
-                24,
+                "« Trois échos parfaits... Non, l'assemblée d'Aloës ne pliera jamais sous trois voix simultanées. »",
+                22,
                 () => {
                     revealAfterTyping('#lossContainer');
                     typeWriterEffect(
                         document.getElementById('caipheLossContext'),
-                        "« Pour que ton âme ne se déchire pas dans le néant, tu dois consentir à la Perte. L'offrande morale que tu choisis d'endurer tranchera ce nœud pour ne laisser que deux liens indélébiles. »",
+                        "« Pour que ton âme ne se déchire pas dans le néant, choisis la Perte que tu acceptes d'endurer. Ton renoncement tranchera ce nœud pour ne laisser subsister que deux liens. »",
                         18
                     );
                 }
@@ -1443,57 +1591,76 @@
         }
 
         function resolveTieLoss(eliminatedApostle, tiedApostles) {
-            // L'apôtre dont la perte est assumée ou écartée permet d'obtenir strictement 2 apôtres restants
             const remainingTwo = tiedApostles.filter(k => k !== eliminatedApostle).slice(0, 2);
             triggerCaipheDislocation(remainingTwo[0], remainingTwo[1]);
         }
 
-        /* 10-B. Interlude Caïphe (Égalité à 2 et avertissement sur terre) */
+        /* 11-B. Animation & Interlude Caïphe (Égalité à 2 -> Double Don / Être Disloqué) */
+        function triggerScreenFracture() {
+            document.body.classList.add('caiphe-mode');
+            const stageEl = document.getElementById('sacredStage');
+            const riftEl = document.getElementById('caipheRiftOverlay');
+            if (stageEl) {
+                stageEl.classList.remove('fracture-shake');
+                void stageEl.offsetWidth;
+                stageEl.classList.add('fracture-shake');
+            }
+            if (riftEl) {
+                riftEl.classList.add('active');
+                setTimeout(() => riftEl.classList.remove('active'), 1100);
+            }
+        }
+
         function triggerCaipheDislocation(ap1Key, ap2Key) {
+            triggerScreenFracture();
+            highlightApostleSilhouettes([ap1Key, ap2Key]);
+
             const ap1 = APOSTLE_GIFTS[ap1Key];
             const ap2 = APOSTLE_GIFTS[ap2Key];
 
             character.isDislocated = true;
-            character.caste = "Allòs (Àver / Hors-Caste)";
-            character.lineage = `Lignée Double : ${ap1.foundation} & ${ap2.foundation}`;
+            character.caste = "Àllòs (Anomalie Disloquée)";
+            character.lineage = `Résonance Double : ${ap1.foundation} & ${ap2.foundation}`;
             character.affinity = `Dualité Proscrite • Écho de Caïphe l'Être Disloqué`;
             character.giftName = `Don Hybride : Amalgame de ${ap1.foundation} et de ${ap2.foundation}`;
-            character.giftDesc = `Pouvoir né d'une dissonance rare entre ${ap1.apostle.split(' - ')[0]} et ${ap2.apostle.split(' - ')[0]}. En tant qu'Àver au don hybride, tu canalises la jonction de ces deux forces. En revanche, le dogme d'Aloës ne tolère aucune anomalie : l'Église de l'Apothéose traque sans merci ceux qui portent une double étincelle.`;
+            character.giftDesc = `Pouvoir né d'une fracture entre ${ap1.apostle.split(' — ')[0]} et ${ap2.apostle.split(' — ')[0]}. Tu canalises la jonction instable de ces deux fondements. En revanche, l'Église de l'Apothéose traque sans relâche les Àllòs porteurs d'une double étincelle, car chaque cote brisée rappelle la malédiction de Caïphe.`;
 
             renderScene(`
-                <span class="text-[11px] font-cinzel text-sanctuary-500 uppercase tracking-widest block">Une voix brisée s'interpose</span>
-                <p id="caipheSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed max-w-xl mx-auto min-h-[4rem]"></p>
-                <div id="caipheDialogue" class="space-y-3 text-xs font-garamond italic text-sanctuary-700 max-w-lg mx-auto pt-2 leading-relaxed opacity-0 pointer-events-none transition">
-                    <p id="caipheP1"></p>
-                    <p id="caipheP2"></p>
-                    <p id="caipheP3" class="text-sanctuary-900 font-semibold not-italic pt-2"></p>
-                    <div id="caipheButton" class="pt-6 opacity-0 pointer-events-none transition">
-                        <button onclick="finishCreation(true)" class="text-xs font-cinzel text-sanctuary-900 hover:text-softGold uppercase tracking-widest transition">
-                            Accepter son destin et descendre sur Terre <i class="fa-solid fa-arrow-right text-[10px] ml-1"></i>
-                        </button>
+                <div class="w-full max-w-2xl mx-auto text-left bg-white/75 backdrop-blur-sm px-6 py-6 rounded-2xl border-l-4 border-apotheosisPurple shadow-md space-y-4">
+                    <span class="block text-xs font-cinzel tracking-widest uppercase text-apotheosisPurple font-bold">Caïphe • L'Être Disloqué s'immisce dans le Sanctuaire</span>
+                    <p id="caipheSpeech" class="text-2xl sm:text-[1.75rem] font-garamond italic text-sanctuary-900 leading-relaxed min-h-[4rem]"></p>
+                    <div id="caipheDialogue" class="space-y-4 text-lg font-garamond italic text-sanctuary-800 leading-relaxed opacity-0 pointer-events-none transition">
+                        <p id="caipheP1"></p>
+                        <p id="caipheP2"></p>
+                        <p id="caipheP3" class="text-sanctuary-950 font-semibold not-italic pt-1"></p>
                     </div>
+                </div>
+                <div id="caipheButton" class="pt-4 text-center opacity-0 pointer-events-none transition">
+                    <button onclick="finishCreation(true)" class="px-7 py-3 rounded-xl bg-apotheosisPurple hover:bg-sanctuary-900 text-white text-sm font-cinzel uppercase tracking-widest transition shadow">
+                        Accepter ce double don et descendre sur Aloës <i class="fa-solid fa-arrow-right text-xs ml-1.5"></i>
+                    </button>
                 </div>
             `);
 
             typeWriterEffect(
                 document.getElementById('caipheSpeech'),
-                "« Regarde-les se figer... Deux Apôtres à parts égales. Tu n'es pas prévu dans leurs calculs célestes. »",
-                25,
+                "« Regarde les Douze Témoins se figer... Deux Apôtres à parts égales. Tu es une fêlure dans leur harmonie parfaite. »",
+                22,
                 () => {
                     revealAfterTyping('#caipheDialogue');
                     typeWriterEffect(
                         document.getElementById('caipheP1'),
-                        "« Deux étincelles sacrées vibrent sous tes côtes. Pour l'Église de Kètrònn, tu seras une anomalie, un blasphème vivant qu'il faudra faire taire. »",
+                        `« Les fondements de ${ap1.foundation} et de ${ap2.foundation} s'entrechoquent sous tes côtes, comme les douze éclats de mon propre sceau. »`,
                         18,
                         () => {
                             typeWriterEffect(
                                 document.getElementById('caipheP2'),
-                                "« Tu marcheras parmi les Allòs, avec les Àver pourchassés. Nul ne doit savoir ce que tu portes réellement. »",
+                                "« Pour les prêtres pourpres de Kètrònn, tu seras un Àllòs, une abomination à purger. Nul ne doit soupçonner la double nature de ton Don. »",
                                 18,
                                 () => {
                                     typeWriterEffect(
                                         document.getElementById('caipheP3'),
-                                        "« Prends ce don mêlé, apprends à dissimuler sa double nature... et bon courage pour mener ta vie sur terre. »",
+                                        "« Porte ce pouvoir mêlé dans l'ombre... et bon courage pour survivre sur la Terre d'Aloës. »",
                                         20,
                                         () => revealAfterTyping('#caipheButton')
                                     );
@@ -1505,82 +1672,79 @@
             );
         }
 
-        /* 11. Fiche finale imprimable */
+        /* 12. Fiche finale imprimable */
         function finishCreation(isCaiphe = false) {
-            let cleanCaste = "Laòs";
+            let cleanCaste = "Làòs";
             if (character.caste.includes("Ignis")) cleanCaste = "Ignis";
-            else if (character.caste.includes("Albhos")) cleanCaste = "Albhos";
+            else if (character.caste.includes("Albhòs")) cleanCaste = "Albhòs";
             else if (character.caste.includes("Rizòs")) cleanCaste = "Rizòs";
-            else if (character.caste.includes("Allòs")) cleanCaste = "Allòs";
+            else if (character.caste.includes("Àllòs")) cleanCaste = "Àllòs";
 
-            const casteInfo = CASTE_HIERARCHY_INFO[cleanCaste] || CASTE_HIERARCHY_INFO.Laòs;
+            const casteInfo = CASTE_HIERARCHY_INFO[cleanCaste] || CASTE_HIERARCHY_INFO.Làòs;
 
             const finalHeading = isCaiphe 
-                ? "« Descends sur Aloës, être de discorde. »" 
-                : "« Va, et accomplis ta vie sur la Terre d'Aloës. »";
+                ? "« Descends sur Aloës, porteur de la double étincelle. »" 
+                : "« Va, et accomplis ta destinée sur la Terre d'Aloës. »";
 
             renderScene(`
-                <div class="text-center pb-4 no-print">
-                    <p id="voiceSpeech" class="text-2xl sm:text-3xl font-garamond italic text-sanctuary-900 leading-relaxed min-h-[3rem]"></p>
-                    <p id="finalSub" class="text-xs font-cinzel text-softGold uppercase tracking-widest mt-2 opacity-0 transition">
-                        Le sceau est apposé • Ton histoire commence
-                    </p>
+                <div class="no-print">
+                    ${voiceBlockHTML(isCaiphe ? "Caïphe" : "Hàyòm")}
                 </div>
 
                 <!-- FICHE DE NAISSANCE -->
-                <div id="sheetContainer" class="p-6 sm:p-8 rounded-2xl border border-sanctuary-300 bg-white/90 print-clean text-left space-y-6 max-w-xl mx-auto shadow-sm opacity-0 pointer-events-none transition">
-                    <div class="flex flex-wrap items-baseline justify-between border-b border-sanctuary-200 pb-3 gap-2">
+                <div id="sheetContainer" class="p-6 sm:p-8 rounded-2xl border border-sanctuary-300 bg-white/95 print-clean text-left space-y-6 max-w-2xl mx-auto shadow-md opacity-0 pointer-events-none transition">
+                    <div class="flex flex-wrap items-baseline justify-between border-b border-sanctuary-200 pb-4 gap-3">
                         <div>
-                            <span class="text-[10px] font-cinzel tracking-widest uppercase text-sanctuary-400 block">Fiche d'Éveil Terrestre</span>
-                            <h3 class="text-2xl font-cinzel font-bold text-sanctuary-900">${character.firstName} ${character.lastName}</h3>
+                            <span class="text-xs font-cinzel tracking-widest uppercase text-sanctuary-500 block">Acte d'Éveil • Terre d'Aloës</span>
+                            <h3 class="text-2xl sm:text-3xl font-cinzel font-bold text-sanctuary-900 mt-0.5">${character.firstName} ${character.lastName}</h3>
                         </div>
                         <div class="relative group/caste text-right">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-cinzel font-semibold bg-sanctuary-100 border border-sanctuary-300 text-sanctuary-800 cursor-help">
-                                Caste : ${character.caste} <i class="fa-solid fa-circle-info text-[10px] text-sanctuary-400"></i>
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-cinzel font-semibold bg-sanctuary-100 border border-sanctuary-300 text-sanctuary-900 cursor-help">
+                                Caste : ${character.caste} <i class="fa-solid fa-circle-info text-xs text-softGold"></i>
                             </span>
-                            <div class="invisible group-hover/caste:visible opacity-0 group-hover/caste:opacity-100 transition-all duration-200 absolute right-0 top-full mt-2 w-72 p-3 bg-white text-sanctuary-900 rounded-xl border border-sanctuary-300 shadow-xl z-50 text-left pointer-events-none no-print">
-                                <span class="font-cinzel font-bold text-xs uppercase block text-sanctuary-900 mb-1">${casteInfo.title}</span>
-                                <span class="text-[10px] font-cinzel text-softGold uppercase block mb-1.5">${casteInfo.rank}</span>
-                                <p class="text-xs text-sanctuary-600 leading-relaxed italic">${casteInfo.desc}</p>
+                            <div class="invisible group-hover/caste:visible opacity-0 group-hover/caste:opacity-100 transition-all duration-200 absolute right-0 top-full mt-2 w-80 p-4 bg-white text-sanctuary-900 rounded-xl border border-sanctuary-300 shadow-xl z-50 text-left pointer-events-none no-print">
+                                <span class="font-cinzel font-bold text-sm uppercase block text-sanctuary-900 mb-1">${casteInfo.title}</span>
+                                <span class="text-xs font-cinzel text-softGold uppercase block mb-2">${casteInfo.rank}</span>
+                                <p class="text-sm text-sanctuary-700 leading-relaxed italic">${casteInfo.desc}</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Données physiques SANS IMC -->
-                    <div class="grid grid-cols-4 gap-2 text-xs bg-sanctuary-50/70 p-3 rounded-xl border border-sanctuary-200 text-center">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm bg-sanctuary-50 p-4 rounded-xl border border-sanctuary-200 text-center">
                         <div>
-                            <span class="font-cinzel text-sanctuary-400 block text-[10px] uppercase">Genre</span>
-                            <span class="font-semibold text-sanctuary-900">${character.gender}</span>
+                            <span class="font-cinzel text-sanctuary-500 block text-xs uppercase">Genre</span>
+                            <span class="font-semibold text-base text-sanctuary-900">${character.gender}</span>
                         </div>
                         <div>
-                            <span class="font-cinzel text-sanctuary-400 block text-[10px] uppercase">Âge</span>
-                            <span class="font-semibold text-sanctuary-900">${character.age} ans</span>
+                            <span class="font-cinzel text-sanctuary-500 block text-xs uppercase">Âge</span>
+                            <span class="font-semibold text-base text-sanctuary-900">${character.age} ans</span>
                         </div>
                         <div>
-                            <span class="font-cinzel text-sanctuary-400 block text-[10px] uppercase">Stature</span>
-                            <span class="font-semibold text-sanctuary-900">${character.height} cm</span>
+                            <span class="font-cinzel text-sanctuary-500 block text-xs uppercase">Stature</span>
+                            <span class="font-semibold text-base text-sanctuary-900">${character.height} cm</span>
                         </div>
                         <div>
-                            <span class="font-cinzel text-sanctuary-400 block text-[10px] uppercase">Poids</span>
-                            <span class="font-semibold text-sanctuary-900">${character.weight} kg</span>
+                            <span class="font-cinzel text-sanctuary-500 block text-xs uppercase">Poids</span>
+                            <span class="font-semibold text-base text-sanctuary-900">${character.weight} kg</span>
                         </div>
                     </div>
 
                     <!-- Statistiques D100 -->
                     <div>
-                        <h4 class="text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-2">
+                        <h4 class="text-xs font-cinzel font-bold text-sanctuary-700 uppercase tracking-wider mb-3">
                             Statistiques & Modificateurs d'Épreuves (1d100)
                         </h4>
-                        <div class="grid grid-cols-5 gap-2 text-center text-xs">
+                        <div class="grid grid-cols-5 gap-2.5 text-center">
                             ${['force', 'esprit', 'agilite', 'perception', 'charisme'].map(k => {
                                 const v = character.stats[k];
                                 const p = v * 5;
                                 const names = { force: 'Force', esprit: 'Esprit', agilite: 'Agilité', perception: 'Perception', charisme: 'Charisme' };
                                 return `
-                                    <div class="p-2 rounded-lg border border-sanctuary-200 bg-white">
-                                        <span class="font-cinzel block text-sanctuary-400 text-[10px] uppercase">${names[k]}</span>
-                                        <span class="text-sm font-cinzel font-bold text-sanctuary-900">${v >= 0 ? `+${v}` : v}</span>
-                                        <span class="block font-mono text-[10px] ${p > 0 ? 'text-sanctuary-900 font-bold' : (p < 0 ? 'text-red-600 font-bold' : 'text-sanctuary-400')}">${p >= 0 ? `+${p}%` : `${p}%`}</span>
+                                    <div class="p-2.5 rounded-xl border border-sanctuary-200 bg-white">
+                                        <span class="font-cinzel block text-sanctuary-500 text-[11px] uppercase">${names[k]}</span>
+                                        <span class="text-lg font-cinzel font-bold text-sanctuary-900">${v >= 0 ? `+${v}` : v}</span>
+                                        <span class="block font-mono text-xs ${p > 0 ? 'text-sanctuary-900 font-bold' : (p < 0 ? 'text-red-700 font-bold' : 'text-sanctuary-500')}">${p >= 0 ? `+${p}%` : `${p}%`}</span>
                                     </div>
                                 `;
                             }).join('')}
@@ -1589,25 +1753,25 @@
 
                     <!-- Don & Lignée -->
                     <div class="border-t border-sanctuary-200 pt-4">
-                        <div class="p-4 rounded-xl bg-sanctuary-50/70 border border-sanctuary-200 text-xs space-y-1.5">
+                        <div class="p-5 rounded-xl bg-sanctuary-50 border border-sanctuary-200 space-y-2">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                                <strong class="font-cinzel text-sm text-sanctuary-900">${character.giftName}</strong>
-                                <span class="text-[10px] text-softGold italic font-cinzel">${character.lineage}</span>
+                                <strong class="font-cinzel text-lg text-sanctuary-900">${character.giftName}</strong>
+                                <span class="text-xs text-softGold italic font-cinzel font-semibold">${character.lineage}</span>
                             </div>
-                            <span class="text-[11px] text-sanctuary-500 font-cinzel block">${character.affinity}</span>
-                            <p class="text-sanctuary-700 italic leading-relaxed pt-1">
+                            <span class="text-xs text-sanctuary-600 font-cinzel block">${character.affinity}</span>
+                            <p class="text-base text-sanctuary-800 italic leading-relaxed pt-1">
                                 ${character.giftDesc}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div id="sheetActions" class="pt-6 flex flex-wrap items-center justify-between gap-4 max-w-xl mx-auto no-print opacity-0 pointer-events-none transition">
-                    <button onclick="restartAll()" class="text-xs font-cinzel text-sanctuary-500 hover:text-sanctuary-900 transition">
+                <div id="sheetActions" class="pt-4 flex flex-wrap items-center justify-between gap-4 max-w-2xl mx-auto no-print opacity-0 pointer-events-none transition">
+                    <button onclick="restartAll()" class="text-sm font-cinzel text-sanctuary-600 hover:text-sanctuary-950 transition">
                         ← Présenter une nouvelle âme
                     </button>
-                    <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sanctuary-900 hover:bg-sanctuary-800 text-white font-cinzel text-xs tracking-wider uppercase transition flex items-center gap-2">
-                        <i class="fa-solid fa-print"></i> Imprimer la fiche
+                    <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-sanctuary-900 hover:bg-sanctuary-800 text-white font-cinzel text-xs tracking-wider uppercase transition flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-print"></i> Imprimer / Sauvegarder en PDF
                     </button>
                 </div>
             `);
@@ -1615,10 +1779,8 @@
             typeWriterEffect(
                 document.getElementById('voiceSpeech'),
                 finalHeading,
-                25,
+                22,
                 () => {
-                    const sub = document.getElementById('finalSub');
-                    if (sub) sub.classList.remove('opacity-0');
                     revealAfterTyping('#sheetContainer');
                     revealAfterTyping('#sheetActions');
                 }
@@ -1629,16 +1791,18 @@
             introIdx = 0;
             character.stats = { force: 0, esprit: 0, agilite: 0, perception: 0, charisme: 0 };
             character.isDislocated = false;
+            document.body.classList.remove('caiphe-mode');
             showIntroStep();
         }
 
         window.onload = function() {
+            buildApostlesArcSVG();
             initMistCanvas();
             showIntroStep();
         };
 
         /* ==========================================================================
-           MOTEUR DE BRUME ATMOSPHÉRIQUE FLUIDE (SIMULATION VISUELLE RÉELLE)
+           MOTEUR DE BRUME CÉLESTE & VAPEURS ONIRIQUES (PARADIS RELIGIEUX LUMINEUX)
            ========================================================================== */
         function initMistCanvas() {
             const canvas = document.getElementById('mistCanvas');
@@ -1653,53 +1817,88 @@
             window.addEventListener('resize', resize);
             resize();
 
-            // Création de 12 vortex de brume vaporeuse avec vitesses et rayons variables
             const clouds = [];
-            const cloudCount = 10;
+            const cloudCount = 12;
             for (let i = 0; i < cloudCount; i++) {
                 clouds.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    radius: Math.max(width, height) * (0.35 + Math.random() * 0.3),
-                    vx: (Math.random() - 0.5) * 0.45,
-                    vy: (Math.random() - 0.5) * 0.45,
-                    alpha: 0.28 + Math.random() * 0.32,
+                    radius: Math.max(width, height) * (0.28 + Math.random() * 0.28),
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    alpha: 0.26 + Math.random() * 0.26,
                     phase: Math.random() * Math.PI * 2,
-                    phaseSpeed: 0.008 + Math.random() * 0.012
+                    phaseSpeed: 0.006 + Math.random() * 0.01,
+                    isGolden: i % 3 === 0
+                });
+            }
+
+            // Fines particules de lumière ascendante
+            const motes = [];
+            for (let i = 0; i < 28; i++) {
+                motes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1 + Math.random() * 2.2,
+                    vy: -0.15 - Math.random() * 0.3,
+                    vx: (Math.random() - 0.5) * 0.2,
+                    alpha: 0.25 + Math.random() * 0.45
                 });
             }
 
             function animateMist() {
-                // Fond de base cendreux
-                ctx.fillStyle = '#e8e8ed';
+                const isCaiphe = document.body.classList.contains('caiphe-mode');
+                ctx.fillStyle = isCaiphe ? '#ded7e3' : '#f4f0e6';
                 ctx.fillRect(0, 0, width, height);
 
-                // Dessin et interpénétration des nappes de brume
                 for (let i = 0; i < clouds.length; i++) {
                     const c = clouds[i];
                     c.x += c.vx;
                     c.y += c.vy;
                     c.phase += c.phaseSpeed;
 
-                    // Rebond doux aux marges
                     if (c.x < -c.radius * 0.5) c.vx = Math.abs(c.vx);
                     if (c.x > width + c.radius * 0.5) c.vx = -Math.abs(c.vx);
                     if (c.y < -c.radius * 0.5) c.vy = Math.abs(c.vy);
                     if (c.y > height + c.radius * 0.5) c.vy = -Math.abs(c.vy);
 
-                    const dynamicRadius = c.radius * (1 + 0.12 * Math.sin(c.phase));
-                    const dynamicAlpha = c.alpha * (0.75 + 0.25 * Math.cos(c.phase));
+                    const dynamicRadius = c.radius * (1 + 0.14 * Math.sin(c.phase));
+                    const dynamicAlpha = c.alpha * (0.78 + 0.22 * Math.cos(c.phase));
 
                     const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, dynamicRadius);
-                    // Brume sombre vaporeuse contrastée identique à l'enregistrement vidéo
-                    grad.addColorStop(0, `rgba(45, 48, 58, ${dynamicAlpha})`);
-                    grad.addColorStop(0.45, `rgba(110, 114, 128, ${dynamicAlpha * 0.55})`);
-                    grad.addColorStop(0.75, `rgba(185, 188, 198, ${dynamicAlpha * 0.2})`);
-                    grad.addColorStop(1, 'rgba(235, 235, 240, 0)');
+                    if (isCaiphe) {
+                        grad.addColorStop(0, `rgba(98, 72, 118, ${dynamicAlpha * 0.7})`);
+                        grad.addColorStop(0.5, `rgba(175, 162, 188, ${dynamicAlpha * 0.4})`);
+                        grad.addColorStop(1, 'rgba(222, 215, 227, 0)');
+                    } else if (c.isGolden) {
+                        grad.addColorStop(0, `rgba(255, 248, 220, ${Math.min(0.85, dynamicAlpha * 1.4)})`);
+                        grad.addColorStop(0.45, `rgba(232, 213, 165, ${dynamicAlpha * 0.65})`);
+                        grad.addColorStop(1, 'rgba(244, 240, 230, 0)');
+                    } else {
+                        grad.addColorStop(0, `rgba(218, 210, 194, ${dynamicAlpha})`);
+                        grad.addColorStop(0.5, `rgba(236, 231, 220, ${dynamicAlpha * 0.55})`);
+                        grad.addColorStop(1, 'rgba(244, 240, 230, 0)');
+                    }
 
                     ctx.fillStyle = grad;
                     ctx.beginPath();
                     ctx.arc(c.x, c.y, dynamicRadius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Particules d'encens / poussière dorée onirique
+                for (let m of motes) {
+                    m.y += m.vy;
+                    m.x += m.vx;
+                    if (m.y < -10) {
+                        m.y = height + 10;
+                        m.x = Math.random() * width;
+                    }
+                    ctx.fillStyle = isCaiphe
+                        ? `rgba(120, 82, 148, ${m.alpha})`
+                        : `rgba(212, 175, 55, ${m.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
                     ctx.fill();
                 }
 
